@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>判断你爱听什么音乐 · 趣味测试</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+--paper:#f6efdd;
+--paper-2:#efe4c8;
+--card:#fbf6e9;
+--ink:#2b2118;
+--ink-soft:#5d4c38;
+--ink-faint:#8a775c;
+--line:#d8c9a3;
+--line-strong:#b39b62;
+--red:#a93226;
+--red-deep:#8c271e;
+--red-soft:#f3ddd3;
+--gold:#b8862e;
+--gold-soft:#efe0bd;
+--shadow:0 10px 30px rgba(80,58,20,.14);
+--btn-ink:#fff8ea;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--paper:#171310;
+--paper-2:#1d1813;
+--card:#251e16;
+--ink:#f0e6d2;
+--ink-soft:#cdbb9a;
+--ink-faint:#9a8663;
+--line:#4a3d28;
+--line-strong:#6d5a38;
+--red:#c94a3a;
+--red-deep:#e0604e;
+--red-soft:#3d231d;
+--gold:#d3a24a;
+--gold-soft:#38301c;
+--shadow:0 10px 30px rgba(0,0,0,.45);
+--btn-ink:#fff6e3;
+}
+}
+*{ box-sizing:border-box;}
+html{ -webkit-text-size-adjust:100%;}
+body{
+margin:0;
+font-family:"Songti SC","STSong","SimSun",serif;
+color:var(--ink);
+background:
+radial-gradient(ellipse 90% 55% at 50% -5%, var(--paper-2), transparent 70%),
+repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(140,110,60,.045) 34px, rgba(140,110,60,.045) 35px),
+var(--paper);
+min-height:100vh;
+line-height:1.7;
+}
+button{ font-family:inherit; cursor:pointer;}
+button, [role="button"]{ min-height:44px;}
+.wrap{ max-width:640px; margin:0 auto; padding:20px 16px 56px;}
+
+/* ---------- 通用 ---------- */
+.view{ display:none;}
+.view.active{ display:block; animation:viewIn.45s ease both;}
+@keyframes viewIn{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){
+.view.active{ animation:none;}
+*{ transition:none!important;}
+}
+.seal{
+display:inline-flex; align-items:center; justify-content:center;
+width:52px; height:52px; border-radius:8px;
+background:var(--red); color:#fdf3e3;
+font-family:"Kaiti SC","KaiTi","STKaiti",serif; font-size:26px; line-height:1;
+transform:rotate(-4deg);
+box-shadow:inset 0 0 0 2px rgba(253,243,227,.55), 0 4px 10px rgba(140,30,20,.3);
+flex:none;
+}
+.btn{
+display:inline-flex; align-items:center; justify-content:center; gap:8px;
+border:none; border-radius:999px; padding:13px 34px;
+font-size:17px; font-weight:700; letter-spacing:.06em;
+background:var(--red); color:var(--btn-ink);
+box-shadow:0 6px 16px rgba(140,30,20,.28);
+transition:transform.15s ease, background.15s ease;
+}
+.btn:active{ transform:scale(.97); background:var(--red-deep);}
+.btn.ghost{
+background:transparent; color:var(--ink-soft);
+border:1.5px solid var(--line-strong); box-shadow:none;
+}
+.btn.ghost:active{ background:var(--paper-2);}
+.btn.gold{ background:var(--gold); box-shadow:0 6px 16px rgba(150,105,25,.3);}
+.toast{
+position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(20px);
+background:var(--ink); color:var(--paper); font-size:14px;
+padding:10px 22px; border-radius:999px; opacity:0; pointer-events:none;
+transition:opacity.25s ease, transform.25s ease; z-index:50;
+max-width:86vw; text-align:center;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* ---------- 开始页 ---------- */
+.start-frame{
+border:1.5px solid var(--line-strong); border-radius:6px;
+outline:1px solid var(--line); outline-offset:5px;
+background:var(--card); box-shadow:var(--shadow);
+padding:38px 26px 34px; text-align:center; margin-top:14px;
+position:relative; overflow:hidden;
+}
+.start-frame::before,.start-frame::after{
+content:""; position:absolute; width:110px; height:110px; border-radius:50%;
+background:radial-gradient(circle, var(--gold-soft), transparent 70%); opacity:.7;
+}
+.start-frame::before{ top:-45px; left:-45px;}
+.start-frame::after{ bottom:-45px; right:-45px;}
+.start-top{ display:flex; align-items:center; justify-content:center; gap:14px; position:relative;}
+.start-kicker{ font-size:13px; letter-spacing:.5em; color:var(--ink-faint); text-indent:.5em;}
+h1.big-title{
+font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","STSong",serif;
+font-size:clamp(44px,11.5vw,64px); font-weight:400; line-height:1.25;
+margin:18px 0 6px; color:var(--ink); position:relative;
+}
+h1.big-title.hl{ color:var(--red);}
+.start-sub{ color:var(--ink-soft); font-size:15.5px; margin:8px auto 4px; max-width:26em; position:relative;}
+.start-meta{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:20px 0 6px; position:relative;}
+.meta-chip{
+font-size:13px; color:var(--ink-soft);
+border:1px solid var(--line); border-radius:999px; padding:5px 14px;
+background:var(--paper);
+}
+.cast{ margin:22px auto 4px; max-width:440px; position:relative;}
+.cast-label{ font-size:12.5px; letter-spacing:.35em; color:var(--ink-faint); margin-bottom:10px;}
+.cast-grid{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px;}
+.cast-name{
+font-size:15px; font-weight:600; padding:6px 15px;
+border:1px dashed var(--line-strong); border-radius:4px; color:var(--ink-soft);
+background:var(--paper);
+}
+.start-cta{ margin-top:26px; position:relative;}
+.start-note{ margin-top:14px; font-size:12.5px; color:var(--ink-faint); position:relative;}
+.how{ margin-top:26px; text-align:left;}
+.how h2{ font-size:17px; margin:0 0 10px; letter-spacing:.1em;}
+.how ol{ margin:0; padding-left:1.4em; color:var(--ink-soft); font-size:14.5px;}
+.how li{ margin:5px 0;}
+.how li b{ color:var(--ink);}
+
+/* ---------- 答题页 ---------- */
+.quiz-head{ display:flex; align-items:center; gap:12px; margin-top:6px;}
+.back-btn{
+border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-soft);
+border-radius:999px; padding:8px 18px; font-size:14px; font-weight:600;
+display:inline-flex; align-items:center; gap:5px;
+}
+.back-btn:disabled{ opacity:.35; cursor:default;}
+.progress-wrap{ flex:1;}
+.progress-text{ font-size:13px; color:var(--ink-faint); display:flex; justify-content:space-between; margin-bottom:5px;}
+.progress-text b{ color:var(--red); font-size:15px;}
+.progress-bar{ height:8px; border-radius:99px; background:var(--paper-2); border:1px solid var(--line); overflow:hidden;}
+.progress-fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--gold), var(--red)); border-radius:99px; transition:width.4s ease;}
+.q-card{
+margin-top:20px; background:var(--card); border:1.5px solid var(--line-strong);
+border-radius:6px; box-shadow:var(--shadow); padding:28px 22px 24px;
+}
+.q-card.switching{ animation:qIn.35s ease both;}
+@keyframes qIn{ from{ opacity:0; transform:translateX(16px);} to{ opacity:1; transform:none;}}
+.q-no{
+font-family:"Kaiti SC","KaiTi","STKaiti",serif; color:var(--red); font-size:19px;
+display:flex; align-items:center; gap:10px;
+}
+.q-no::after{ content:""; flex:1; height:1px; background:var(--line);}
+.q-text{ font-size:20px; font-weight:700; line-height:1.6; margin:12px 0 20px;}
+.options{ display:flex; flex-direction:column; gap:11px;}
+.opt{
+display:flex; align-items:flex-start; gap:12px; text-align:left;
+background:var(--paper); border:1.5px solid var(--line); border-radius:6px;
+padding:14px 16px; font-size:16px; color:var(--ink); line-height:1.55;
+transition:border-color.15s ease, background.15s ease, transform.1s ease;
+width:100%;
+}
+.opt:active{ transform:scale(.985);}
+.opt.mark{
+flex:none; width:30px; height:30px; border-radius:50%;
+border:1.5px solid var(--line-strong); color:var(--ink-soft);
+display:flex; align-items:center; justify-content:center;
+font-size:14px; font-weight:700; margin-top:1px;
+background:var(--card);
+}
+.opt.picked{ border-color:var(--red); background:var(--red-soft);}
+.opt.picked.mark{ background:var(--red); border-color:var(--red); color:#fdf3e3;}
+.quiz-tip{ text-align:center; color:var(--ink-faint); font-size:13px; margin-top:16px;}
+
+/* ---------- 结果页 ---------- */
+.result-card{
+background:var(--card); border:1.5px solid var(--line-strong); border-radius:6px;
+outline:1px solid var(--line); outline-offset:5px;
+box-shadow:var(--shadow); padding:30px 24px 28px; margin-top:14px;
+position:relative; overflow:hidden;
+}
+.result-card::before{
+content:""; position:absolute; top:-50px; right:-50px; width:150px; height:150px;
+border-radius:50%; background:radial-gradient(circle, var(--gold-soft), transparent 70%);
+}
+.r-head{ display:flex; justify-content:space-between; align-items:flex-start; position:relative;}
+.r-kicker{ font-size:13px; letter-spacing:.4em; color:var(--ink-faint);}
+.r-match{ text-align:right;}
+.r-match.num{ font-size:30px; font-weight:900; color:var(--red); line-height:1;}
+.r-match.lbl{ font-size:12px; color:var(--ink-faint); letter-spacing:.2em; margin-top:3px;}
+.r-name{
+font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","STSong",serif;
+font-size:clamp(58px,15vw,78px); line-height:1.15; margin:10px 0 2px; color:var(--ink);
+position:relative;
+}
+.r-dynasty{ color:var(--gold); font-weight:700; letter-spacing:.3em; font-size:14px;}
+.r-title{
+display:inline-block; margin-top:12px; font-size:16.5px; font-weight:700; color:var(--red-deep);
+border-top:1.5px solid var(--red); border-bottom:1.5px solid var(--red);
+padding:5px 4px;
+}
+@media (prefers-color-scheme: dark){.r-title{ color:var(--red-deep);}}
+.r-desc{ margin-top:16px; font-size:15.5px; color:var(--ink-soft); position:relative;}
+.r-desc b{ color:var(--ink);}
+.r-quote{
+margin-top:18px; padding:14px 16px; background:var(--paper);
+border:1px solid var(--line); border-radius:6px; position:relative;
+}
+.r-quote.q{ font-size:16.5px; font-weight:700;}
+.r-quote.from{ font-size:13px; color:var(--ink-faint); margin-top:4px; text-align:right;}
+.r-section{ margin-top:20px; position:relative;}
+.r-section h3{ font-size:14px; letter-spacing:.3em; color:var(--ink-faint); margin:0 0 10px; font-weight:600;}
+.trait-row{ display:flex; align-items:center; gap:10px; margin:7px 0; font-size:14px;}
+.trait-row.t-name{ width:3.2em; flex:none; font-weight:600;}
+.trait-bar{ flex:1; height:9px; background:var(--paper-2); border:1px solid var(--line); border-radius:99px; overflow:hidden;}
+.trait-fill{ height:100%; background:linear-gradient(90deg, var(--gold), var(--red)); border-radius:99px; width:0; transition:width.8s ease.15s;}
+.trait-row.t-val{ width:2.6em; text-align:right; color:var(--ink-faint); font-size:13px; flex:none;}
+.kw-row{ display:flex; flex-wrap:wrap; gap:8px;}
+.kw{
+font-size:14px; font-weight:600; padding:6px 15px; border-radius:999px;
+background:var(--gold-soft); color:var(--ink); border:1px solid var(--line);
+}
+.r-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px;}
+.r-cell{ background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:12px 14px;}
+.r-cell.c-lbl{ font-size:12px; letter-spacing:.25em; color:var(--ink-faint); margin-bottom:4px;}
+.r-cell.c-val{ font-size:15px; font-weight:700; line-height:1.5;}
+.r-second{ margin-top:16px; font-size:14px; color:var(--ink-soft); text-align:center; position:relative;}
+.r-second b{ color:var(--red);}
+.r-actions{ display:flex; flex-direction:column; gap:11px; margin-top:24px;}
+.r-actions.row{ display:flex; gap:11px;}
+.r-actions.row.btn{ flex:1; padding-left:10px; padding-right:10px; font-size:15.5px;}
+.r-actions.btn.full{ width:100%;}
+.foot-note{ text-align:center; color:var(--ink-faint); font-size:12.5px; margin-top:22px;}
+
+/* ---------- 完整版解析领取 ---------- */
+.wp-card{
+margin-top:26px; background:var(--card); border:1.5px solid var(--line-strong);
+border-radius:6px; box-shadow:var(--shadow); padding:24px 22px 22px;
+position:relative; overflow:hidden;
+}
+.wp-card::before{
+content:""; position:absolute; bottom:-55px; left:-55px; width:150px; height:150px;
+border-radius:50%; background:radial-gradient(circle, var(--gold-soft), transparent 70%);
+}
+.wp-head{ display:flex; align-items:center; gap:12px; position:relative;}
+.wp-seal{
+display:inline-flex; align-items:center; justify-content:center;
+width:44px; height:44px; border-radius:8px; flex:none;
+background:var(--gold); color:#fdf3e3;
+font-family:"Kaiti SC","KaiTi","STKaiti",serif; font-size:22px; line-height:1;
+transform:rotate(4deg);
+box-shadow:inset 0 0 0 2px rgba(253,243,227,.55), 0 4px 10px rgba(150,105,25,.3);
+}
+.wp-title{ font-size:19px; font-weight:900; line-height:1.4;}
+.wp-sub{ font-size:13px; color:var(--ink-faint); margin-top:1px;}
+.wp-desc{ font-size:14.5px; color:var(--ink-soft); margin:14px 0 0; position:relative;}
+.wp-code{
+margin-top:14px; background:var(--paper); border:1px dashed var(--line-strong);
+border-radius:6px; padding:13px 15px; position:relative;
+font-size:17px; font-weight:700; letter-spacing:.08em; color:var(--ink);
+word-break:break-all; text-align:center; line-height:1.6;
+}
+.wp-code-lbl{ font-size:12px; letter-spacing:.3em; color:var(--ink-faint); font-weight:600; margin-bottom:4px;}
+.wp-actions{ display:flex; flex-direction:column; gap:11px; margin-top:16px; position:relative;}
+.wp-actions .btn{ width:100%; padding-left:10px; padding-right:10px; font-size:15.5px; text-decoration:none;}
+.wp-cta{
+font-size:19px!important; padding:18px 20px!important; letter-spacing:.08em;
+box-shadow:0 8px 22px rgba(140,30,20,.38);
+}
+.wp-desc b{ color:var(--red-deep);}
+.wp-note{ font-size:12.5px; color:var(--ink-faint); margin-top:12px; text-align:center; position:relative;}
+@media (max-width:420px){
+.wp-actions{ flex-direction:column;}
+.wp-actions .btn{ width:100%;}
+}
+@media (max-width:420px){
+.r-grid{ grid-template-columns:1fr 1fr; gap:9px;}
+.r-cell.c-val{ font-size:14px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ 开始页 ============ -->
+<section class="view active" id="view-start">
+<div class="start-frame">
+<div class="start-top">
+<span class="seal">音</span>
+<span class="start-kicker">趣味音乐测试</span>
+<span class="seal" style="transform:rotate(5deg)">乐</span>
+</div>
+<h1 class="big-title">判断你爱听<br /><span class="hl">什么音乐</span>？</h1>
+<p class="start-sub">12 道题，凭第一直觉选。<br />测测你骨子里的音乐人格，到底爱听什么歌。</p>
+<div class="start-meta">
+<span class="meta-chip">共 12 题</span>
+<span class="meta-chip">约 2 分钟</span>
+<span class="meta-chip">8 种音乐人格</span>
+</div>
+<div class="cast">
+<div class="cast-label">音 乐 人 格</div>
+<div class="cast-grid" id="castGrid"></div>
+</div>
+<div class="start-cta">
+<button class="btn" id="btnStart" type="button">开始测试 →</button>
+<p class="start-note">不用想太多，凭第一感觉选就行</p>
+</div>
+</div>
+
+<div class="how">
+<h2>怎么测</h2>
+<ol>
+<li><b>答题</b> —— 12 道生活场景题，没有对错，全看本能反应。</li>
+<li><b>出结果</b> —— 按你的选择算出你的音乐人格，附带相似度和音乐解读。</li>
+<li><b>晒一晒</b> —— 结果页可以一键存成图片，分享给朋友一起测。</li>
+</ol>
+</div>
+</section>
+
+<!-- ============ 答题页 ============ -->
+<section class="view" id="view-quiz">
+<div class="quiz-head">
+<button class="back-btn" id="btnBack" type="button">← 上一题</button>
+<div class="progress-wrap">
+<div class="progress-text"><span>答题进度</span><span><b id="qNow">1</b> / 12</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+</div>
+<div class="q-card" id="qCard">
+<div class="q-no" id="qNo">第一题</div>
+<div class="q-text" id="qText"></div>
+<div class="options" id="options"></div>
+</div>
+<p class="quiz-tip">凭第一感觉选，改答案反而测不准</p>
+</section>
+
+<!-- ============ 结果页 ============ -->
+<section class="view" id="view-result">
+<div class="result-card" id="resultCard">
+<div class="r-head">
+<div>
+<div class="r-kicker">音乐鉴定</div>
+<div class="r-dynasty" id="rDynasty" style="margin-top:8px"></div>
+</div>
+<div class="r-match">
+<div class="num"><span id="rMatch">0</span>%</div>
+<div class="lbl">相似度</div>
+</div>
+</div>
+<div class="r-name" id="rName"></div>
+<div><span class="r-title" id="rTitle"></span></div>
+<p class="r-desc" id="rDesc"></p>
+<div class="r-quote">
+<div class="q" id="rQuote"></div>
+<div class="from" id="rQuoteFrom"></div>
+</div>
+<div class="r-section">
+<h3>你的音乐图谱</h3>
+<div id="traitList"></div>
+</div>
+<div class="r-section">
+<h3>音乐关键词</h3>
+<div class="kw-row" id="kwRow"></div>
+</div>
+<div class="r-section">
+<div class="r-grid">
+<div class="r-cell">
+<div class="c-lbl">这种音乐人格，最适合</div>
+<div class="c-val" id="rJob"></div>
+</div>
+<div class="r-cell">
+<div class="c-lbl">你的代表歌</div>
+<div class="c-val" id="rLucky"></div>
+</div>
+</div>
+</div>
+<p class="r-second" id="rSecond"></p>
+</div>
+
+<!-- TODO：夸克链接和口令目前仍用壁纸分享的占位版本；等完整版解析文档传到夸克并分享后，把下面的 href、wp-code 里的链接和口令、以及 JS 里的 WALLPAPER_TEXT 一并换成完整版解析的分享链接和口令。 -->
+<div class="wp-card">
+<div class="wp-head">
+<span class="wp-seal">赠</span>
+<div>
+<div class="wp-title">你的完整版解析</div>
+<div class="wp-sub">只为你一个人准备 · 别处领不到</div>
+</div>
+</div>
+<p class="wp-desc" id="wpDesc">结果页只是精简版。你的完整版解析（详细 3 倍：音乐品味画像 + 专属歌单 + 听歌场景建议）只在夸克里，打开就能领。</p>
+<div class="wp-actions">
+<a class="btn wp-cta" href="https://pan.quark.cn/s/bd36f70f231f" target="_blank" rel="noopener">打开夸克，转存领取完整版解析</a>
+<button class="btn ghost" id="btnCopyWp" type="button">复制口令全文</button>
+</div>
+<div class="wp-code">
+<div class="wp-code-lbl">分 享 口 令</div>
+我用夸克网盘给你分享了「壁纸」，点击链接或复制整段内容，打开「夸克APP」即可获取。<br />祄三咧诶三并词哦有哈七汢<br />/~14f23couDK~:/<br />链接：https://pan.quark.cn/s/bd36f70f231f
+</div>
+<p class="wp-note">没有夸克 App？点开上面的按钮按提示下载，注册后一样能领；也可以复制口令全文，打开夸克粘贴领取。</p>
+</div>
+
+<div class="r-actions">
+<div class="row">
+<button class="btn gold" id="btnSave" type="button">保存结果图</button>
+<button class="btn" id="btnCopy" type="button">复制结果文案</button>
+</div>
+<button class="btn ghost full" id="btnRestart" type="button">再测一次</button>
+</div>
+<p class="foot-note">把结果图发给朋友，看看你们爱听的歌一样吗 · 结果仅供娱乐</p>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 数据 ================= */
+var FIGURES = {
+emo: {
+name: "深夜EMO", dynasty: "音乐人格 · 深夜共鸣", title: "你的耳机里，住着一个深夜的灵魂",
+desc: "你是<b>深夜EMO型</b>：白天嘻嘻哈哈，一到深夜就自动切换成伤感模式。别人听歌是娱乐，你听歌是疗伤——一首伤感情歌，能把你一天攒下的情绪全都唱出来。<b>你不是脆弱，你只是共情力太强</b>，歌词里的每一句，都像在写你自己。",
+quote: "“白天是别人的，深夜才是自己的。”", quoteFrom: "—— 深夜EMO写照",
+traits: [["热情", 55], ["深夜", 98], ["治愈", 70], ["燃度", 40], ["故事感", 85]],
+keywords: ["深夜单曲循环", "共情力拉满", "耳机不离身", "伤感情歌收藏家"],
+job: "深夜电台主播 / 情感树洞", lucky: "《体面》— 于文文"
+},
+drive: {
+name: "开车必听", dynasty: "音乐人格 · 方向盘DJ", title: "一上车，音量就得拉满",
+desc: "你是<b>开车必听型</b>：车和歌是绝配，缺一个都不行。对你来说，开车不听歌等于白开，副驾不会唱等于白坐。<b>你的歌单就是你的方向盘</b>——一踩油门，前奏一响，整条路都是你的舞台。",
+quote: "“方向盘在手，歌在耳边，路就永远开不完。”", quoteFrom: "—— 开车必听写照",
+traits: [["热情", 85], ["深夜", 45], ["治愈", 55], ["燃度", 80], ["故事感", 60]],
+keywords: ["人间车载DJ", "副驾也得会唱", "油门配前奏", "一路有歌"],
+job: "自驾游搭子 / 车载DJ", lucky: "《平凡之路》— 朴树"
+},
+gym: {
+name: "运动燃系", dynasty: "音乐人格 · 多巴胺本胺", title: "你的BGM一响，脂肪都得让路",
+desc: "你是<b>运动燃系</b>：耳机一戴，谁都不爱。对你来说，歌不是背景音，是氮气加速——前奏一响，步子都迈得更有劲。<b>你跑的不是步，是节奏</b>，跑到最后一公里，全靠歌单里那首燃歌撑着。",
+quote: "“累的时候别停，换首燃的继续跑。”", quoteFrom: "—— 运动燃系写照",
+traits: [["热情", 92], ["深夜", 35], ["治愈", 50], ["燃度", 98], ["故事感", 45]],
+keywords: ["人间氮气加速", "跑步机战神", "歌单比教练管用", "越燃越能跑"],
+job: "健身房战神 / 晨跑搭子", lucky: "《孤勇者》— 陈奕迅"
+},
+heal: {
+name: "治愈系", dynasty: "音乐人格 · 人间小太阳", title: "一首歌，就能把你哄好",
+desc: "你是<b>治愈系</b>：你的歌单是你的避风港。累了、烦了、睡不着了，戴上耳机放一首轻音乐，世界就安静下来了。<b>你不是没烦恼，你是早就学会了用一首歌把自己哄好</b>——这份自我治愈的能力，是多少人求而不得的本事。",
+quote: "“一首好歌，就是一次小小的拥抱。”", quoteFrom: "—— 治愈系写照",
+traits: [["热情", 60], ["深夜", 65], ["治愈", 98], ["燃度", 40], ["故事感", 70]],
+keywords: ["行走的安眠药", "自我治愈大师", "歌单一打开就安心", "温柔本柔"],
+job: "治愈系博主 / 睡前故事主播", lucky: "《稻香》— 周杰伦"
+},
+rock: {
+name: "摇滚自由", dynasty: "音乐人格 · 永不妥协", title: "你的青春里，永远有一把吉他",
+desc: "你是<b>摇滚自由型</b>：你的字典里没有“将就”两个字。一首摇滚前奏响起，你的血就热了——不是叛逆，是心里那团火从来没灭过。<b>你活得像一首摇滚：直接、滚烫、不妥协</b>，哪怕全世界都让你“现实一点”，你还是要按自己的调子来。",
+quote: "“世界让我现实一点，我偏要活得滚烫。”", quoteFrom: "—— 摇滚自由写照",
+traits: [["热情", 95], ["深夜", 55], ["治愈", 45], ["燃度", 92], ["故事感", 75]],
+keywords: ["行走的荷尔蒙", "Livehouse常客", "不服就干", "永远年轻"],
+job: "Livehouse常客 / 乐队主唱", lucky: "《海阔天空》— Beyond"
+},
+folk: {
+name: "民谣故事", dynasty: "音乐人格 · 弹唱诗人", title: "每首歌里，都住着一个故事",
+desc: "你是<b>民谣故事型</b>：你听歌听的是故事，歌词里的每一个人，都像你认识的老朋友。一把吉他、几句唱词，就能让你想起某个下午、某个人、某段回不去的日子。<b>你不是怀旧，你只是比别人更会留住时光</b>。",
+quote: "“民谣不吵，它只是把故事轻轻放在你面前。”", quoteFrom: "—— 民谣故事写照",
+traits: [["热情", 50], ["深夜", 70], ["治愈", 80], ["燃度", 35], ["故事感", 97]],
+keywords: ["行走的故事集", "一把吉他走天下", "怀旧而不伤感", "歌词收藏家"],
+job: "民谣酒馆老板 / 弹唱诗人", lucky: "《成都》— 赵雷"
+},
+edm: {
+name: "电子夜店", dynasty: "音乐人格 · 舞池中央", title: "你的心跳，跟着鼓点走",
+desc: "你是<b>电子夜店型</b>：别人听歌用耳朵，你听歌用全身。鼓点一响，你的脚就闲不住了——音乐节、Livehouse、舞池中央，哪里人多哪里就有你。<b>你不是爱热闹，你是天生就长了一颗会蹦的心</b>，不蹦一下，浑身难受。",
+quote: "“鼓点一响，烦恼全场清零。”", quoteFrom: "—— 电子夜店写照",
+traits: [["热情", 90], ["深夜", 80], ["治愈", 40], ["燃度", 95], ["故事感", 50]],
+keywords: ["舞池中央", "音乐节蹦迪王", "鼓点一响就上头", "夜的信徒"],
+job: "音乐节蹦迪王 / DJ", lucky: "《Faded》— Alan Walker"
+},
+classic: {
+name: "古典优雅", dynasty: "音乐人格 · 旧时光", title: "你的品味，藏在每一个音符里",
+desc: "你是<b>古典优雅型</b>：你的歌单，是全场最安静、也最有分量的那个。别人追新歌，你听老歌；别人要刺激，你要质感。<b>你不是老派，你是品味早就跑在了前面</b>——一首古典乐放出来，整个人的气质都不一样了。",
+quote: "“真正的好音乐，从来不怕时间。”", quoteFrom: "—— 古典优雅写照",
+traits: [["热情", 45], ["深夜", 60], ["治愈", 85], ["燃度", 30], ["故事感", 80]],
+keywords: ["行走的音乐厅", "品味天花板", "越听越有味道", "优雅本雅"],
+job: "音乐厅常客 / 钢琴老师", lucky: "《卡农》— 帕赫贝尔"
+}
+};
+
+/* 每题选项：p=主像(+3) s=次像(+1) */
+var QUESTIONS = 
+[
+{ q: "深夜 12 点还睡不着，你在干嘛？", opts: [
+{ t: "戴着耳机单曲循环，越听越清醒", p: "emo", s: "heal"},
+{ t: "起来开车出去兜一圈，兜风解压", p: "drive", s: "rock"},
+{ t: "换上运动服去夜跑，跑累了就睡了", p: "gym", s: "edm"},
+{ t: "找个轻音乐歌单，听着听着就困了", p: "heal", s: "classic"}
+]},
+{ q: "手机里最多的歌单是？", opts: [
+{ t: "摇滚老歌，全是能跟着吼的", p: "rock", s: "drive"},
+{ t: "民谣合集，每首都有故事", p: "folk", s: "emo"},
+{ t: "电音蹦迪，节奏一响就想动", p: "edm", s: "gym"},
+{ t: "纯音乐钢琴曲，睡觉专用", p: "classic", s: "heal"}
+]},
+{ q: "去 KTV，你第一个点什么歌？", opts: [
+{ t: "伤感情歌，先唱哭自己再说", p: "emo", s: "folk"},
+{ t: "摇滚老歌，全场一起嗨", p: "rock", s: "gym"},
+{ t: "民谣，一把吉他安安静静唱", p: "folk", s: "classic"},
+{ t: "嗨歌电音，气氛组担当", p: "edm", s: "drive"}
+]},
+{ q: "听到一首好歌，你的第一反应是？", opts: [
+{ t: "加进开车歌单，下次上路就放", p: "drive", s: "rock"},
+{ t: "加进运动歌单，下次跑步就听", p: "gym", s: "drive"},
+{ t: "单曲循环到会背为止", p: "heal", s: "emo"},
+{ t: "搜它的现场版，想象自己在台下", p: "classic", s: "folk"}
+]},
+{ q: "你最喜欢哪种听歌场景？", opts: [
+{ t: "深夜一个人，关灯戴耳机", p: "emo", s: "heal"},
+{ t: "开车在路上，摇下车窗", p: "drive", s: "gym"},
+{ t: "Livehouse 里，跟着全场一起吼", p: "rock", s: "edm"},
+{ t: "户外草坪，大家坐着慢慢听", p: "folk", s: "emo"}
+]},
+{ q: "别人说你“品味不错”，你觉得他指的是？", opts: [
+{ t: "你的运动歌单，燃到能多跑两公里", p: "gym", s: "drive"},
+{ t: "你的歌单治愈了他的焦虑", p: "heal", s: "classic"},
+{ t: "你推荐的歌，节奏一听就上头", p: "edm", s: "rock"},
+{ t: "你听的东西，他都没听过", p: "classic", s: "folk"}
+]},
+{ q: "心情不好的时候，你靠什么歌回血？", opts: [
+{ t: "一首伤心的歌，哭出来就好了", p: "emo", s: "folk"},
+{ t: "开车出去兜风，边开边放歌", p: "drive", s: "edm"},
+{ t: "一首燃的歌，跑两圈就满血", p: "gym", s: "rock"},
+{ t: "一首摇滚，吼出来就痛快了", p: "rock", s: "drive"}
+]},
+{ q: "如果让你办一场演唱会，你选？", opts: [
+{ t: "民谣专场，台下安安静静听故事", p: "folk", s: "emo"},
+{ t: "电子音乐节，灯光一打全场起跳", p: "edm", s: "gym"},
+{ t: "音乐厅，一套西装正襟危坐", p: "classic", s: "heal"},
+{ t: "治愈系音乐会，听完心里暖暖的", p: "heal", s: "emo"}
+]},
+{ q: "你听歌最在意什么？", opts: [
+{ t: "歌词，写到心坎里才算好歌", p: "emo", s: "classic"},
+{ t: "节奏，踩点准不准一听就知道", p: "gym", s: "edm"},
+{ t: "故事感，歌里有没有人间烟火", p: "folk", s: "heal"},
+{ t: "旋律，好听是第一生产力", p: "classic", s: "rock"}
+]},
+{ q: "开车堵在路上，你会放什么歌？", opts: [
+{ t: "大合唱，全车一起吼", p: "drive", s: "folk"},
+{ t: "轻音乐，堵车当修行", p: "heal", s: "classic"},
+{ t: "摇滚，堵着也要燃", p: "rock", s: "gym"},
+{ t: "电音，堵车也能蹦起来", p: "edm", s: "drive"}
+]},
+{ q: "你的耳机一般在什么场合出现？", opts: [
+{ t: "深夜被窝里", p: "emo", s: "heal"},
+{ t: "通勤路上，隔绝全世界", p: "drive", s: "rock"},
+{ t: "音乐节现场，跟着鼓点蹦", p: "edm", s: "gym"},
+{ t: "写东西、画画的时候当背景音", p: "classic", s: "folk"}
+]},
+{ q: "如果用一首歌形容你现在的人生，是？", opts: [
+{ t: "一首燃的歌，正在副歌最高潮", p: "gym", s: "emo"},
+{ t: "一首治愈的歌，正在慢慢变好", p: "heal", s: "edm"},
+{ t: "一首摇滚，正在不服就干的年纪", p: "rock", s: "classic"},
+{ t: "一首民谣，正在细水长流的路上", p: "folk", s: "edm"}
+]}
+];
+
+var CN_NUM = ["第一题","第二题","第三题","第四题","第五题","第六题","第七题","第八题","第九题","第十题","第十一题","第十二题"];
+var MARKS = ["甲","乙","丙","丁"];
+
+/* ================= 状态 ================= */
+var order = []; // 每题的选项展示顺序（洗牌后）
+var answers = []; // 每题选中的选项对象
+var current = 0;
+var result = null;
+
+function shuffle(a){
+var arr = a.slice();
+for (var i = arr.length - 1; i > 0; i--){
+var j = Math.floor(Math.random() * (i + 1));
+var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+}
+return arr;
+}
+
+function showView(id){
+var views = document.querySelectorAll(".view");
+for (var i = 0; i < views.length; i++) views[i].classList.remove("active");
+document.getElementById(id).classList.add("active");
+window.scrollTo(0, 0);
+}
+
+var toastTimer = null;
+function toast(msg){
+var el = document.getElementById("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show");}, 2400);
+}
+
+/* ================= 流程 ================= */
+function startQuiz(){
+order = QUESTIONS.map(function(q){ return shuffle(q.opts);});
+answers = [];
+current = 0;
+result = null;
+showView("view-quiz");
+renderQuestion(false);
+}
+
+function renderQuestion(animate){
+var q = QUESTIONS[current];
+var card = document.getElementById("qCard");
+document.getElementById("qNo").textContent = CN_NUM[current];
+document.getElementById("qText").textContent = q.q;
+document.getElementById("qNow").textContent = current + 1;
+document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+document.getElementById("btnBack").disabled = current === 0;
+
+var box = document.getElementById("options");
+box.innerHTML = "";
+order[current].forEach(function(opt, idx){
+var b = document.createElement("button");
+b.type = "button";
+b.className = "opt";
+var picked = answers[current] === opt;
+if (picked) b.classList.add("picked");
+b.innerHTML = '<span class="mark">' + MARKS[idx] + '</span><span>' + opt.t + '</span>';
+b.addEventListener("click", function(){ pick(opt, b);});
+box.appendChild(b);
+});
+
+if (animate){
+card.classList.remove("switching");
+void card.offsetWidth;
+card.classList.add("switching");
+}
+}
+
+function pick(opt, btn){
+answers[current] = opt;
+var opts = document.querySelectorAll(".opt");
+for (var i = 0; i < opts.length; i++) opts[i].classList.remove("picked");
+btn.classList.add("picked");
+document.getElementById("progressFill").style.width = ((current + 1) / QUESTIONS.length * 100) + "%";
+setTimeout(function(){
+if (current < QUESTIONS.length - 1){
+current++;
+renderQuestion(true);
+} else {
+computeResult();
+}
+}, 230);
+}
+
+function goBack(){
+if (current === 0) return;
+current--;
+renderQuestion(true);
+}
+
+function computeResult(){
+var scores = {};
+Object.keys(FIGURES).forEach(function(k){ scores[k] = 0;});
+answers.forEach(function(opt){
+if (!opt) return;
+scores[opt.p] += 3;
+scores[opt.s] += 1;
+});
+var ranked = Object.keys(scores).sort(function(a, b){ return scores[b] - scores[a];});
+var topKey = ranked[0], secondKey = ranked[1];
+var total = 0;
+Object.keys(scores).forEach(function(k){ total += scores[k];});
+var share = total? scores[topKey] / total: 0;
+var match = Math.round(70 + share * 60);
+if (match > 97) match = 97;
+if (match < 72) match = 72;
+result = { key: topKey, fig: FIGURES[topKey], match: match, second: FIGURES[secondKey], secondScore: scores[secondKey], topScore: scores[topKey]};
+renderResult();
+showView("view-result");
+}
+
+function renderResult(){
+var f = result.fig;
+document.getElementById("rDynasty").textContent = f.dynasty;
+document.getElementById("rName").textContent = f.name;
+document.getElementById("rTitle").textContent = f.title;
+document.getElementById("rDesc").innerHTML = f.desc;
+document.getElementById("rQuote").textContent = f.quote;
+document.getElementById("rQuoteFrom").textContent = f.quoteFrom;
+document.getElementById("rJob").textContent = f.job;
+document.getElementById("rLucky").textContent = f.lucky;
+
+/* 完整版解析文案：跟测出的人物挂钩 */
+document.getElementById("wpDesc").innerHTML =
+"结果页只是精简版。你的<b>【" + f.name + "】</b>完整版解析（详细 3 倍：音乐品味画像 + 专属歌单 + 听歌场景建议）已备好，是按你的测试结果<b>为你一个人准备的</b>——只有打开夸克才能拿到，别错过。";
+
+/* 相似度数字滚动 */
+var numEl = document.getElementById("rMatch");
+var target = result.match, n = 0;
+numEl.textContent = "0";
+var step = Math.max(1, Math.round(target / 28));
+var timer = setInterval(function(){
+n += step;
+if (n >= target){ n = target; clearInterval(timer);}
+numEl.textContent = n;
+}, 24);
+
+/* 特质条 */
+var tl = document.getElementById("traitList");
+tl.innerHTML = "";
+f.traits.forEach(function(tr){
+var row = document.createElement("div");
+row.className = "trait-row";
+row.innerHTML = '<span class="t-name">' + tr[0] + '</span>' +
+'<span class="trait-bar"><span class="trait-fill" data-w="' + tr[1] + '"></span></span>' +
+'<span class="t-val">' + tr[1] + '</span>';
+tl.appendChild(row);
+});
+setTimeout(function(){
+var fills = tl.querySelectorAll(".trait-fill");
+for (var i = 0; i < fills.length; i++) fills[i].style.width = fills[i].getAttribute("data-w") + "%";
+}, 60);
+
+/* 关键词 */
+var kw = document.getElementById("kwRow");
+kw.innerHTML = "";
+f.keywords.forEach(function(k){
+var s = document.createElement("span");
+s.className = "kw";
+s.textContent = k;
+kw.appendChild(s);
+});
+
+var secondPct = Math.max(40, result.match - 9 - Math.floor(Math.random() * 6));
+document.getElementById("rSecond").innerHTML =
+"你的第二音乐人格是 <b>" + result.second.name + "</b>（" + secondPct + "%）—— 主人格休息的时候，它会出来接班。";
+}
+
+/* ================= 分享动作 ================= */
+/* 夸克分享文案（占位）：目前仍用壁纸分享原文逐字一致，链接和口令先不要改动；等完整版解析传到夸克并分享后，再把这里的链接和口令换成完整版解析的 */
+var WALLPAPER_TEXT = "我用夸克网盘给你分享了「壁纸」，点击链接或复制整段内容，打开「夸克APP」即可获取。\n祄三咧诶三并词哦有哈七汢\n/~14f23couDK~:/\n链接：https://pan.quark.cn/s/bd36f70f231f";
+
+function copyText(text, okMsg, failMsg){
+function done(){ toast(okMsg);}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); done();}
+catch (e) { toast(failMsg);}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback();}
+}
+
+function copyWallpaper(){
+copyText(WALLPAPER_TEXT, "口令全文已复制，打开夸克就能领你的完整版解析", "复制失败，手动长按口令复制也行");
+}
+
+function copyResult(){
+if (!result) return;
+var f = result.fig;
+var text = "我在「判断你爱听什么音乐」里测出了" + f.name + "，相似度 " + result.match + "%！\n" +
+"鉴定语：" + f.title + "\n" + "代表歌：" + f.lucky + "\n" +
+"音乐关键词：" + f.keywords.join("、") + "\n" +
+"这种音乐人格适合：" + f.job + "\n" +
+"你也来测测，你爱听什么音乐？\n\n" +
+"—— 你的完整版解析：详细 3 倍的音乐品味画像 + 专属歌单 + 听歌场景建议，只在夸克里领 ——\n" + WALLPAPER_TEXT;
+copyText(text, "结果文案已复制，去分享给朋友吧", "复制失败，长按结果图保存也行");
+}
+
+function saveImage(){
+var card = document.getElementById("resultCard");
+if (typeof html2canvas === "undefined"){
+toast("图片生成组件没加载好，截图保存也一样");
+return;
+}
+toast("正在生成结果图…");
+html2canvas(card, { scale: 2, useCORS: true, backgroundColor: null}).then(function(canvas){
+var a = document.createElement("a");
+a.download = "我的音乐人格-" + result.fig.name + ".png";
+a.href = canvas.toDataURL("image/png");
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+toast("结果图已生成，去相册看看");
+}).catch(function(){
+toast("生成失败，截图保存也一样");
+});
+}
+
+/* ================= 初始化 ================= */
+(function init(){
+var grid = document.getElementById("castGrid");
+Object.keys(FIGURES).forEach(function(k){
+var s = document.createElement("span");
+s.className = "cast-name";
+s.textContent = FIGURES[k].name;
+grid.appendChild(s);
+});
+document.getElementById("btnStart").addEventListener("click", startQuiz);
+document.getElementById("btnBack").addEventListener("click", goBack);
+document.getElementById("btnRestart").addEventListener("click", startQuiz);
+document.getElementById("btnCopy").addEventListener("click", copyResult);
+document.getElementById("btnCopyWp").addEventListener("click", copyWallpaper);
+document.getElementById("btnSave").addEventListener("click", saveImage);
+})();
+</script>
+</body>
+</html>
