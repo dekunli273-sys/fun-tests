@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>测测你的心理年龄 · 趣味测试</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+--paper:#f6efdd;
+--paper-2:#efe4c8;
+--card:#fbf6e9;
+--ink:#2b2118;
+--ink-soft:#5d4c38;
+--ink-faint:#8a775c;
+--line:#d8c9a3;
+--line-strong:#b39b62;
+--red:#a93226;
+--red-deep:#8c271e;
+--red-soft:#f3ddd3;
+--gold:#b8862e;
+--gold-soft:#efe0bd;
+--shadow:0 10px 30px rgba(80,58,20,.14);
+--btn-ink:#fff8ea;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--paper:#171310;
+--paper-2:#1d1813;
+--card:#251e16;
+--ink:#f0e6d2;
+--ink-soft:#cdbb9a;
+--ink-faint:#9a8663;
+--line:#4a3d28;
+--line-strong:#6d5a38;
+--red:#c94a3a;
+--red-deep:#e0604e;
+--red-soft:#3d231d;
+--gold:#d3a24a;
+--gold-soft:#38301c;
+--shadow:0 10px 30px rgba(0,0,0,.45);
+--btn-ink:#fff6e3;
+}
+}
+*{ box-sizing:border-box;}
+html{ -webkit-text-size-adjust:100%;}
+body{
+margin:0;
+font-family:"Songti SC","STSong","SimSun",serif;
+color:var(--ink);
+background:
+radial-gradient(ellipse 90% 55% at 50% -5%, var(--paper-2), transparent 70%),
+repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(140,110,60,.045) 34px, rgba(140,110,60,.045) 35px),
+var(--paper);
+min-height:100vh;
+line-height:1.7;
+}
+button{ font-family:inherit; cursor:pointer;}
+button, [role="button"]{ min-height:44px;}
+.wrap{ max-width:640px; margin:0 auto; padding:20px 16px 56px;}
+
+/* ---------- 通用 ---------- */
+.view{ display:none;}
+.view.active{ display:block; animation:viewIn.45s ease both;}
+@keyframes viewIn{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){
+.view.active{ animation:none;}
+*{ transition:none!important;}
+}
+.seal{
+display:inline-flex; align-items:center; justify-content:center;
+width:52px; height:52px; border-radius:8px;
+background:var(--red); color:#fdf3e3;
+font-family:"Kaiti SC","KaiTi","STKaiti",serif; font-size:26px; line-height:1;
+transform:rotate(-4deg);
+box-shadow:inset 0 0 0 2px rgba(253,243,227,.55), 0 4px 10px rgba(140,30,20,.3);
+flex:none;
+}
+.btn{
+display:inline-flex; align-items:center; justify-content:center; gap:8px;
+border:none; border-radius:999px; padding:13px 34px;
+font-size:17px; font-weight:700; letter-spacing:.06em;
+background:var(--red); color:var(--btn-ink);
+box-shadow:0 6px 16px rgba(140,30,20,.28);
+transition:transform.15s ease, background.15s ease;
+}
+.btn:active{ transform:scale(.97); background:var(--red-deep);}
+.btn.ghost{
+background:transparent; color:var(--ink-soft);
+border:1.5px solid var(--line-strong); box-shadow:none;
+}
+.btn.ghost:active{ background:var(--paper-2);}
+.btn.gold{ background:var(--gold); box-shadow:0 6px 16px rgba(150,105,25,.3);}
+.toast{
+position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(20px);
+background:var(--ink); color:var(--paper); font-size:14px;
+padding:10px 22px; border-radius:999px; opacity:0; pointer-events:none;
+transition:opacity.25s ease, transform.25s ease; z-index:50;
+max-width:86vw; text-align:center;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* ---------- 开始页 ---------- */
+.start-frame{
+border:1.5px solid var(--line-strong); border-radius:6px;
+outline:1px solid var(--line); outline-offset:5px;
+background:var(--card); box-shadow:var(--shadow);
+padding:38px 26px 34px; text-align:center; margin-top:14px;
+position:relative; overflow:hidden;
+}
+.start-frame::before,.start-frame::after{
+content:""; position:absolute; width:110px; height:110px; border-radius:50%;
+background:radial-gradient(circle, var(--gold-soft), transparent 70%); opacity:.7;
+}
+.start-frame::before{ top:-45px; left:-45px;}
+.start-frame::after{ bottom:-45px; right:-45px;}
+.start-top{ display:flex; align-items:center; justify-content:center; gap:14px; position:relative;}
+.start-kicker{ font-size:13px; letter-spacing:.5em; color:var(--ink-faint); text-indent:.5em;}
+h1.big-title{
+font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","STSong",serif;
+font-size:clamp(44px,11.5vw,64px); font-weight:400; line-height:1.25;
+margin:18px 0 6px; color:var(--ink); position:relative;
+}
+h1.big-title.hl{ color:var(--red);}
+.start-sub{ color:var(--ink-soft); font-size:15.5px; margin:8px auto 4px; max-width:26em; position:relative;}
+.start-meta{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:20px 0 6px; position:relative;}
+.meta-chip{
+font-size:13px; color:var(--ink-soft);
+border:1px solid var(--line); border-radius:999px; padding:5px 14px;
+background:var(--paper);
+}
+.cast{ margin:22px auto 4px; max-width:440px; position:relative;}
+.cast-label{ font-size:12.5px; letter-spacing:.35em; color:var(--ink-faint); margin-bottom:10px;}
+.cast-grid{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px;}
+.cast-name{
+font-size:15px; font-weight:600; padding:6px 15px;
+border:1px dashed var(--line-strong); border-radius:4px; color:var(--ink-soft);
+background:var(--paper);
+}
+.start-cta{ margin-top:26px; position:relative;}
+.start-note{ margin-top:14px; font-size:12.5px; color:var(--ink-faint); position:relative;}
+.how{ margin-top:26px; text-align:left;}
+.how h2{ font-size:17px; margin:0 0 10px; letter-spacing:.1em;}
+.how ol{ margin:0; padding-left:1.4em; color:var(--ink-soft); font-size:14.5px;}
+.how li{ margin:5px 0;}
+.how li b{ color:var(--ink);}
+
+/* ---------- 答题页 ---------- */
+.quiz-head{ display:flex; align-items:center; gap:12px; margin-top:6px;}
+.back-btn{
+border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-soft);
+border-radius:999px; padding:8px 18px; font-size:14px; font-weight:600;
+display:inline-flex; align-items:center; gap:5px;
+}
+.back-btn:disabled{ opacity:.35; cursor:default;}
+.progress-wrap{ flex:1;}
+.progress-text{ font-size:13px; color:var(--ink-faint); display:flex; justify-content:space-between; margin-bottom:5px;}
+.progress-text b{ color:var(--red); font-size:15px;}
+.progress-bar{ height:8px; border-radius:99px; background:var(--paper-2); border:1px solid var(--line); overflow:hidden;}
+.progress-fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--gold), var(--red)); border-radius:99px; transition:width.4s ease;}
+.q-card{
+margin-top:20px; background:var(--card); border:1.5px solid var(--line-strong);
+border-radius:6px; box-shadow:var(--shadow); padding:28px 22px 24px;
+}
+.q-card.switching{ animation:qIn.35s ease both;}
+@keyframes qIn{ from{ opacity:0; transform:translateX(16px);} to{ opacity:1; transform:none;}}
+.q-no{
+font-family:"Kaiti SC","KaiTi","STKaiti",serif; color:var(--red); font-size:19px;
+display:flex; align-items:center; gap:10px;
+}
+.q-no::after{ content:""; flex:1; height:1px; background:var(--line);}
+.q-text{ font-size:20px; font-weight:700; line-height:1.6; margin:12px 0 20px;}
+.options{ display:flex; flex-direction:column; gap:11px;}
+.opt{
+display:flex; align-items:flex-start; gap:12px; text-align:left;
+background:var(--paper); border:1.5px solid var(--line); border-radius:6px;
+padding:14px 16px; font-size:16px; color:var(--ink); line-height:1.55;
+transition:border-color.15s ease, background.15s ease, transform.1s ease;
+width:100%;
+}
+.opt:active{ transform:scale(.985);}
+.opt.mark{
+flex:none; width:30px; height:30px; border-radius:50%;
+border:1.5px solid var(--line-strong); color:var(--ink-soft);
+display:flex; align-items:center; justify-content:center;
+font-size:14px; font-weight:700; margin-top:1px;
+background:var(--card);
+}
+.opt.picked{ border-color:var(--red); background:var(--red-soft);}
+.opt.picked.mark{ background:var(--red); border-color:var(--red); color:#fdf3e3;}
+.quiz-tip{ text-align:center; color:var(--ink-faint); font-size:13px; margin-top:16px;}
+
+/* ---------- 结果页 ---------- */
+.result-card{
+background:var(--card); border:1.5px solid var(--line-strong); border-radius:6px;
+outline:1px solid var(--line); outline-offset:5px;
+box-shadow:var(--shadow); padding:30px 24px 28px; margin-top:14px;
+position:relative; overflow:hidden;
+}
+.result-card::before{
+content:""; position:absolute; top:-50px; right:-50px; width:150px; height:150px;
+border-radius:50%; background:radial-gradient(circle, var(--gold-soft), transparent 70%);
+}
+.r-head{ display:flex; justify-content:space-between; align-items:flex-start; position:relative;}
+.r-kicker{ font-size:13px; letter-spacing:.4em; color:var(--ink-faint);}
+.r-match{ text-align:right;}
+.r-match.num{ font-size:30px; font-weight:900; color:var(--red); line-height:1;}
+.r-match.lbl{ font-size:12px; color:var(--ink-faint); letter-spacing:.2em; margin-top:3px;}
+.r-name{
+font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","STSong",serif;
+font-size:clamp(58px,15vw,78px); line-height:1.15; margin:10px 0 2px; color:var(--ink);
+position:relative;
+}
+.r-dynasty{ color:var(--gold); font-weight:700; letter-spacing:.3em; font-size:14px;}
+.r-title{
+display:inline-block; margin-top:12px; font-size:16.5px; font-weight:700; color:var(--red-deep);
+border-top:1.5px solid var(--red); border-bottom:1.5px solid var(--red);
+padding:5px 4px;
+}
+@media (prefers-color-scheme: dark){.r-title{ color:var(--red-deep);}}
+.r-desc{ margin-top:16px; font-size:15.5px; color:var(--ink-soft); position:relative;}
+.r-desc b{ color:var(--ink);}
+.r-quote{
+margin-top:18px; padding:14px 16px; background:var(--paper);
+border:1px solid var(--line); border-radius:6px; position:relative;
+}
+.r-quote.q{ font-size:16.5px; font-weight:700;}
+.r-quote.from{ font-size:13px; color:var(--ink-faint); margin-top:4px; text-align:right;}
+.r-section{ margin-top:20px; position:relative;}
+.r-section h3{ font-size:14px; letter-spacing:.3em; color:var(--ink-faint); margin:0 0 10px; font-weight:600;}
+.trait-row{ display:flex; align-items:center; gap:10px; margin:7px 0; font-size:14px;}
+.trait-row.t-name{ width:3.2em; flex:none; font-weight:600;}
+.trait-bar{ flex:1; height:9px; background:var(--paper-2); border:1px solid var(--line); border-radius:99px; overflow:hidden;}
+.trait-fill{ height:100%; background:linear-gradient(90deg, var(--gold), var(--red)); border-radius:99px; width:0; transition:width.8s ease.15s;}
+.trait-row.t-val{ width:2.6em; text-align:right; color:var(--ink-faint); font-size:13px; flex:none;}
+.kw-row{ display:flex; flex-wrap:wrap; gap:8px;}
+.kw{
+font-size:14px; font-weight:600; padding:6px 15px; border-radius:999px;
+background:var(--gold-soft); color:var(--ink); border:1px solid var(--line);
+}
+.r-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px;}
+.r-cell{ background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:12px 14px;}
+.r-cell.c-lbl{ font-size:12px; letter-spacing:.25em; color:var(--ink-faint); margin-bottom:4px;}
+.r-cell.c-val{ font-size:15px; font-weight:700; line-height:1.5;}
+.r-second{ margin-top:16px; font-size:14px; color:var(--ink-soft); text-align:center; position:relative;}
+.r-second b{ color:var(--red);}
+.r-actions{ display:flex; flex-direction:column; gap:11px; margin-top:24px;}
+.r-actions.row{ display:flex; gap:11px;}
+.r-actions.row.btn{ flex:1; padding-left:10px; padding-right:10px; font-size:15.5px;}
+.r-actions.btn.full{ width:100%;}
+.foot-note{ text-align:center; color:var(--ink-faint); font-size:12.5px; margin-top:22px;}
+
+@media (max-width:420px){
+.r-grid{ grid-template-columns:1fr 1fr; gap:9px;}
+.r-cell.c-val{ font-size:14px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ 开始页 ============ -->
+<section class="view active" id="view-start">
+<div class="start-frame">
+<div class="start-top">
+<span class="seal">龄</span>
+<span class="start-kicker">趣味年龄测试</span>
+<span class="seal" style="transform:rotate(5deg)">心</span>
+</div>
+<h1 class="big-title">你的心理年龄<br /><span class="hl">到底几岁</span>？</h1>
+<p class="start-sub">12 道题，凭第一直觉选。<br />测测你的心理年龄，和实际年龄差几岁。</p>
+<div class="start-meta">
+<span class="meta-chip">共 12 题</span>
+<span class="meta-chip">约 2 分钟</span>
+<span class="meta-chip">8 个年龄段</span>
+</div>
+<div class="cast">
+<div class="cast-label">年 龄 清 单</div>
+<div class="cast-grid" id="castGrid"></div>
+</div>
+<div class="start-cta">
+<button class="btn" id="btnStart" type="button">开始测试 →</button>
+<p class="start-note">不用想太多，凭第一感觉选就行</p>
+</div>
+</div>
+
+<div class="how">
+<h2>怎么测</h2>
+<ol>
+<li><b>答题</b> —— 12 道生活场景题，没有对错，全看本能反应。</li>
+<li><b>出结果</b> —— 按你的选择算出你的心理年龄，附带匹配度和心态解读。</li>
+<li><b>晒一晒</b> —— 结果页可以一键存成图片，分享给朋友一起测。</li>
+</ol>
+</div>
+</section>
+
+<!-- ============ 答题页 ============ -->
+<section class="view" id="view-quiz">
+<div class="quiz-head">
+<button class="back-btn" id="btnBack" type="button">← 上一题</button>
+<div class="progress-wrap">
+<div class="progress-text"><span>答题进度</span><span><b id="qNow">1</b> / 12</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+</div>
+<div class="q-card" id="qCard">
+<div class="q-no" id="qNo">第一题</div>
+<div class="q-text" id="qText"></div>
+<div class="options" id="options"></div>
+</div>
+<p class="quiz-tip">凭第一感觉选，改答案反而测不准</p>
+</section>
+
+<!-- ============ 结果页 ============ -->
+<section class="view" id="view-result">
+<div class="result-card" id="resultCard">
+<div class="r-head">
+<div>
+<div class="r-kicker">年龄鉴定</div>
+<div class="r-dynasty" id="rDynasty" style="margin-top:8px"></div>
+</div>
+<div class="r-match">
+<div class="num"><span id="rMatch">0</span>%</div>
+<div class="lbl">相似度</div>
+</div>
+</div>
+<div class="r-name" id="rName"></div>
+<div><span class="r-title" id="rTitle"></span></div>
+<p class="r-desc" id="rDesc"></p>
+<div class="r-quote">
+<div class="q" id="rQuote"></div>
+<div class="from" id="rQuoteFrom"></div>
+</div>
+<div class="r-section">
+<h3>你的心态图谱</h3>
+<div id="traitList"></div>
+</div>
+<div class="r-section">
+<h3>年龄关键词</h3>
+<div class="kw-row" id="kwRow"></div>
+</div>
+<div class="r-section">
+<div class="r-grid">
+<div class="r-cell">
+<div class="c-lbl">这个年纪的你，最适合</div>
+<div class="c-val" id="rJob"></div>
+</div>
+<div class="r-cell">
+<div class="c-lbl">你的青春信物</div>
+<div class="c-val" id="rLucky"></div>
+</div>
+</div>
+</div>
+<p class="r-second" id="rSecond"></p>
+</div>
+
+<div class="r-actions">
+<div class="row">
+<button class="btn gold" id="btnSave" type="button">保存结果图</button>
+<button class="btn" id="btnCopy" type="button">复制结果文案</button>
+</div>
+<button class="btn ghost full" id="btnRestart" type="button">再测一次</button>
+</div>
+<p class="foot-note">把结果图发给朋友，看看你们的心理年龄差几岁 · 结果仅供娱乐</p>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 数据 ================= */
+var FIGURES = {
+kid: {
+name: "8 岁", dynasty: "心理年龄 · 永远长不大的小孩", title: "你的心里住着一个 8 岁的孩子",
+desc: "你的心理年龄只有 <b>8 岁</b>：好奇、直接、快乐来得特别容易。一块好吃的、一件好玩的事，就能让你开心一整天。你可能经常被说“幼稚”，但说真的，<b>能一直保持童心，是成年人最难得的本事</b>。",
+quote: "“长大不是变复杂，是别弄丢小时候的快乐。”", quoteFrom: "—— 8 岁心理年龄写照",
+traits: [["童心", 98], ["稳重", 30], ["冲劲", 90], ["淡定", 35], ["好奇心", 95]],
+keywords: ["永远少年", "快乐很简单", "三分钟热度", "童心未泯"],
+job: "最适合的活法：多玩、多试、多开心", lucky: "一颗糖和一个好天气"
+},
+teen: {
+name: "18 岁", dynasty: "心理年龄 · 热血少年", title: "你的心里住着一个 18 岁的少年",
+desc: "你的心理年龄是 <b>18 岁</b>：热血、冲劲十足，觉得世界很大、自己什么都做得到。你不怕失败，怕的是没试过。<b>你身上那股“不服就干”的劲儿</b>，是很多人长大后弄丢的东西。",
+quote: "“十八岁最大的底气，就是觉得一切皆有可能。”", quoteFrom: "—— 18 岁心理年龄写照",
+traits: [["童心", 70], ["稳重", 45], ["冲劲", 97], ["淡定", 40], ["好奇心", 90]],
+keywords: ["热血上头", "不服就干", "熬夜冠军", "青春无敌"],
+job: "最适合的活法：趁年轻，多折腾", lucky: "一双跑鞋和一腔热血"
+},
+youth: {
+name: "25 岁", dynasty: "心理年龄 · 正在发光的青年", title: "你的心里住着一个 25 岁的青年",
+desc: "你的心理年龄是 <b>25 岁</b>：有冲劲，也有规划。你开始认真想未来，但还没被现实磨平棱角。<b>你处在最有盼头的年纪</b>——知道自己要什么，也愿意为之拼一把。",
+quote: "“二十五岁，是野心和耐心刚刚好平衡的年纪。”", quoteFrom: "—— 25 岁心理年龄写照",
+traits: [["童心", 60], ["稳重", 65], ["冲劲", 85], ["淡定", 55], ["好奇心", 80]],
+keywords: ["拼劲十足", "有规划", "正在上升期", "未来可期"],
+job: "最适合的活法：搞钱、搞事业、搞成长", lucky: "一个清晰的目标"
+},
+thirty: {
+name: "30 岁", dynasty: "心理年龄 · 而立之年", title: "你的心里住着一个 30 岁的成年人",
+desc: "你的心理年龄是 <b>30 岁</b>：稳了，也更清楚自己要什么。你不再为面子买单，开始为生活负责。<b>你最大的变化，是学会了取舍</b>——知道什么值得，什么该放下。",
+quote: "“三十而立，立的是主见，不是年龄。”", quoteFrom: "—— 30 岁心理年龄写照",
+traits: [["童心", 45], ["稳重", 85], ["冲劲", 70], ["淡定", 70], ["好奇心", 60]],
+keywords: ["靠谱担当", "懂得取舍", "家庭事业两手抓", "稳中带拼"],
+job: "最适合的活法：稳住基本盘，再图下一步", lucky: "一本记满计划的本子"
+},
+forty: {
+name: "40 岁", dynasty: "心理年龄 · 不惑之年", title: "你的心里住着一个 40 岁的明白人",
+desc: "你的心理年龄是 <b>40 岁</b>：看明白了很多事，不再纠结对错，只问值不值得。你有自己的节奏，别人急你不急。<b>不惑不是没困惑，是困惑再也困不住你。</b>",
+quote: "“四十不惑，不是没问题，是问题再也难不倒你。”", quoteFrom: "—— 40 岁心理年龄写照",
+traits: [["童心", 35], ["稳重", 92], ["冲劲", 55], ["淡定", 88], ["好奇心", 55]],
+keywords: ["人间清醒", "处变不惊", "自有节奏", "看透不说透"],
+job: "最适合的活法：按自己的节奏，活得明白", lucky: "一杯好茶和一段独处时光"
+},
+fifty: {
+name: "50 岁", dynasty: "心理年龄 · 知天命", title: "你的心里住着一个 50 岁的通透者",
+desc: "你的心理年龄是 <b>50 岁</b>：通透、从容，知道什么抓得住、什么该放手。你不再跟人比、跟命争，<b>把日子过明白了，就是最大的赢</b>。家里人有你在，心里就踏实。",
+quote: "“五十知天命，知道命，也就不再跟命较劲了。”", quoteFrom: "—— 50 岁心理年龄写照",
+traits: [["童心", 30], ["稳重", 95], ["冲劲", 40], ["淡定", 95], ["好奇心", 45]],
+keywords: ["通透从容", "家庭顶梁柱", "不争不抢", "岁月静好"],
+job: "最适合的活法：顾好家庭，享受当下", lucky: "一张全家福"
+},
+sixty: {
+name: "60 岁", dynasty: "心理年龄 · 花甲之年", title: "你的心里住着一个 60 岁的老顽童",
+desc: "你的心理年龄是 <b>60 岁</b>：但别误会，这不是老，是活明白了。你懂得享受生活，晨练、喝茶、下棋、种花，日子过得有滋有味。<b>你活成了很多人向往的样子：不急、不躁、不慌。</b>",
+quote: "“六十岁才明白，慢下来才是真的快。”", quoteFrom: "—— 60 岁心理年龄写照",
+traits: [["童心", 50], ["稳重", 90], ["冲劲", 30], ["淡定", 97], ["好奇心", 50]],
+keywords: ["松弛感大师", "懂得享受", "老顽童", "岁月静好"],
+job: "最适合的活法：晨练喝茶，日子慢慢过", lucky: "一把躺椅和一个小院子"
+},
+eighty: {
+name: "80 岁", dynasty: "心理年龄 · 养生达人", title: "你的心里住着一个 80 岁的养生大师",
+desc: "你的心理年龄是 <b>80 岁</b>：保温杯里泡枸杞，十点准时睡觉，养生这件事你比谁都认真。朋友笑你“活得像个老干部”，但你心里清楚：<b>身体是本钱，睡得好、吃得好，才有力气折腾别的。</b>",
+quote: "“养生不是老了才做的事，是聪明人提前做的事。”", quoteFrom: "—— 80 岁心理年龄写照",
+traits: [["童心", 25], ["稳重", 88], ["冲劲", 25], ["淡定", 96], ["好奇心", 40]],
+keywords: ["养生达人", "作息标兵", "保温杯不离手", "老干部作风"],
+job: "最适合的活法：早睡早起，身体第一", lucky: "一个保温杯"
+}
+};
+
+/* 每题选项：p=主像(+3) s=次像(+1) */
+var QUESTIONS = 
+[
+{ q: "拿到一笔意外之财，你会？", opts: [
+{ t: "全花掉，买下心心念念的东西", p: "kid", s: "teen"},
+{ t: "存起来一部分，剩下的投资自己", p: "youth", s: "forty"},
+{ t: "留着养老，身体是本钱", p: "eighty", s: "fifty"},
+{ t: "先还房贷车贷，稳稳的", p: "fifty", s: "thirty"}
+]},
+{ q: "周末最理想的状态是？", opts: [
+{ t: "约朋友打球唱K，玩到不想回家", p: "teen", s: "kid"},
+{ t: "陪家人，带孩子去公园", p: "thirty", s: "forty"},
+{ t: "晨练、喝茶、下棋，慢节奏", p: "sixty", s: "eighty"},
+{ t: "在家做顿好吃的，享受生活", p: "forty", s: "fifty"}
+]},
+{ q: "看到新出的热门游戏或综艺，你会？", opts: [
+{ t: "马上下载追起来，不能落伍", p: "kid", s: "teen"},
+{ t: "通宵也要追完，青春就是熬夜", p: "teen", s: "kid"},
+{ t: "看看评价再说，火就跟风试试", p: "youth", s: "forty"},
+{ t: "没兴趣，养生节目更适合我", p: "eighty", s: "sixty"}
+]},
+{ q: "工作中遇到难题，你的第一反应是？", opts: [
+{ t: "冷静拆解，一步步来", p: "thirty", s: "forty"},
+{ t: "找有经验的人请教", p: "forty", s: "fifty"},
+{ t: "稳住别慌，办法总比困难多", p: "fifty", s: "thirty"},
+{ t: "慢慢来，急也没用", p: "sixty", s: "forty"}
+]},
+{ q: "你的朋友圈一般发什么？", opts: [
+{ t: "吃喝玩乐的快乐瞬间", p: "kid", s: "teen"},
+{ t: "学习和成长的记录", p: "youth", s: "forty"},
+{ t: "搞笑段子，快乐至上", p: "teen", s: "kid"},
+{ t: "孩子和家庭的温馨日常", p: "thirty", s: "youth"}
+]},
+{ q: "理想的晚年生活是？", opts: [
+{ t: "环游世界，看遍风景", p: "forty", s: "youth"},
+{ t: "含饴弄孙，儿孙满堂", p: "fifty", s: "sixty"},
+{ t: "种花养鸟，琴棋书画", p: "sixty", s: "eighty"},
+{ t: "身体硬朗，想干嘛干嘛", p: "eighty", s: "forty"}
+]},
+{ q: "收到红包或奖金后，你会？", opts: [
+{ t: "立刻买下心心念念的东西", p: "kid", s: "teen"},
+{ t: "先存起来，再奖励自己一点", p: "youth", s: "forty"},
+{ t: "给家里人买点好的", p: "eighty", s: "fifty"},
+{ t: "还信用卡或房贷，松口气", p: "fifty", s: "thirty"}
+]},
+{ q: "最向往的旅行方式是？", opts: [
+{ t: "说走就走，穷游也开心", p: "teen", s: "kid"},
+{ t: "带全家人一起，热热闹闹", p: "thirty", s: "forty"},
+{ t: "慢游，一个地方住上半个月", p: "sixty", s: "eighty"},
+{ t: "舒适为主，酒店机票都要好的", p: "forty", s: "fifty"}
+]},
+{ q: "熬夜对你来说是？", opts: [
+{ t: "常事，夜里才是我的主场", p: "kid", s: "teen"},
+{ t: "偶尔熬，青春不熬夜白过了", p: "teen", s: "kid"},
+{ t: "尽量不熬，熬一次缓三天", p: "youth", s: "forty"},
+{ t: "从不熬夜，十点必须睡", p: "eighty", s: "sixty"}
+]},
+{ q: "遇到不喜欢的人，你会？", opts: [
+{ t: "表面客气，心里有数", p: "thirty", s: "forty"},
+{ t: "直接远离，不浪费时间", p: "forty", s: "thirty"},
+{ t: "忍一忍，多一事不如少一事", p: "fifty", s: "sixty"},
+{ t: "笑笑就过，不往心里去", p: "sixty", s: "fifty"}
+]},
+{ q: "学新东西时，你的状态是？", opts: [
+{ t: "三分钟热度，新鲜劲一过就放下", p: "kid", s: "teen"},
+{ t: "边学边用，学了就要变现", p: "youth", s: "forty"},
+{ t: "凭兴趣学，好玩才坚持得下去", p: "teen", s: "kid"},
+{ t: "慢工出细活，学就要学透", p: "thirty", s: "youth"}
+]},
+{ q: "人生最重要的事是？", opts: [
+{ t: "实现自己的梦想", p: "forty", s: "youth"},
+{ t: "家庭和睦，孩子有出息", p: "fifty", s: "thirty"},
+{ t: "身体健康，心态平和", p: "sixty", s: "eighty"},
+{ t: "活得通透，不留遗憾", p: "eighty", s: "sixty"}
+]}
+];
+
+var CN_NUM = ["第一题","第二题","第三题","第四题","第五题","第六题","第七题","第八题","第九题","第十题","第十一题","第十二题"];
+var MARKS = ["甲","乙","丙","丁"];
+
+/* ================= 状态 ================= */
+var order = []; // 每题的选项展示顺序（洗牌后）
+var answers = []; // 每题选中的选项对象
+var current = 0;
+var result = null;
+
+function shuffle(a){
+var arr = a.slice();
+for (var i = arr.length - 1; i > 0; i--){
+var j = Math.floor(Math.random() * (i + 1));
+var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+}
+return arr;
+}
+
+function showView(id){
+var views = document.querySelectorAll(".view");
+for (var i = 0; i < views.length; i++) views[i].classList.remove("active");
+document.getElementById(id).classList.add("active");
+window.scrollTo(0, 0);
+}
+
+var toastTimer = null;
+function toast(msg){
+var el = document.getElementById("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show");}, 2400);
+}
+
+/* ================= 流程 ================= */
+function startQuiz(){
+order = QUESTIONS.map(function(q){ return shuffle(q.opts);});
+answers = [];
+current = 0;
+result = null;
+showView("view-quiz");
+renderQuestion(false);
+}
+
+function renderQuestion(animate){
+var q = QUESTIONS[current];
+var card = document.getElementById("qCard");
+document.getElementById("qNo").textContent = CN_NUM[current];
+document.getElementById("qText").textContent = q.q;
+document.getElementById("qNow").textContent = current + 1;
+document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+document.getElementById("btnBack").disabled = current === 0;
+
+var box = document.getElementById("options");
+box.innerHTML = "";
+order[current].forEach(function(opt, idx){
+var b = document.createElement("button");
+b.type = "button";
+b.className = "opt";
+var picked = answers[current] === opt;
+if (picked) b.classList.add("picked");
+b.innerHTML = '<span class="mark">' + MARKS[idx] + '</span><span>' + opt.t + '</span>';
+b.addEventListener("click", function(){ pick(opt, b);});
+box.appendChild(b);
+});
+
+if (animate){
+card.classList.remove("switching");
+void card.offsetWidth;
+card.classList.add("switching");
+}
+}
+
+function pick(opt, btn){
+answers[current] = opt;
+var opts = document.querySelectorAll(".opt");
+for (var i = 0; i < opts.length; i++) opts[i].classList.remove("picked");
+btn.classList.add("picked");
+document.getElementById("progressFill").style.width = ((current + 1) / QUESTIONS.length * 100) + "%";
+setTimeout(function(){
+if (current < QUESTIONS.length - 1){
+current++;
+renderQuestion(true);
+} else {
+computeResult();
+}
+}, 230);
+}
+
+function goBack(){
+if (current === 0) return;
+current--;
+renderQuestion(true);
+}
+
+function computeResult(){
+var scores = {};
+Object.keys(FIGURES).forEach(function(k){ scores[k] = 0;});
+answers.forEach(function(opt){
+if (!opt) return;
+scores[opt.p] += 3;
+scores[opt.s] += 1;
+});
+var ranked = Object.keys(scores).sort(function(a, b){ return scores[b] - scores[a];});
+var topKey = ranked[0], secondKey = ranked[1];
+var total = 0;
+Object.keys(scores).forEach(function(k){ total += scores[k];});
+var share = total? scores[topKey] / total: 0;
+var match = Math.round(70 + share * 60);
+if (match > 97) match = 97;
+if (match < 72) match = 72;
+result = { key: topKey, fig: FIGURES[topKey], match: match, second: FIGURES[secondKey], secondScore: scores[secondKey], topScore: scores[topKey]};
+renderResult();
+showView("view-result");
+}
+
+function renderResult(){
+var f = result.fig;
+document.getElementById("rDynasty").textContent = f.dynasty;
+document.getElementById("rName").textContent = f.name;
+document.getElementById("rTitle").textContent = f.title;
+document.getElementById("rDesc").innerHTML = f.desc;
+document.getElementById("rQuote").textContent = f.quote;
+document.getElementById("rQuoteFrom").textContent = f.quoteFrom;
+document.getElementById("rJob").textContent = f.job;
+document.getElementById("rLucky").textContent = f.lucky;
+
+
+/* 相似度数字滚动 */
+var numEl = document.getElementById("rMatch");
+var target = result.match, n = 0;
+numEl.textContent = "0";
+var step = Math.max(1, Math.round(target / 28));
+var timer = setInterval(function(){
+n += step;
+if (n >= target){ n = target; clearInterval(timer);}
+numEl.textContent = n;
+}, 24);
+
+/* 特质条 */
+var tl = document.getElementById("traitList");
+tl.innerHTML = "";
+f.traits.forEach(function(tr){
+var row = document.createElement("div");
+row.className = "trait-row";
+row.innerHTML = '<span class="t-name">' + tr[0] + '</span>' +
+'<span class="trait-bar"><span class="trait-fill" data-w="' + tr[1] + '"></span></span>' +
+'<span class="t-val">' + tr[1] + '</span>';
+tl.appendChild(row);
+});
+setTimeout(function(){
+var fills = tl.querySelectorAll(".trait-fill");
+for (var i = 0; i < fills.length; i++) fills[i].style.width = fills[i].getAttribute("data-w") + "%";
+}, 60);
+
+/* 关键词 */
+var kw = document.getElementById("kwRow");
+kw.innerHTML = "";
+f.keywords.forEach(function(k){
+var s = document.createElement("span");
+s.className = "kw";
+s.textContent = k;
+kw.appendChild(s);
+});
+
+var secondPct = Math.max(40, result.match - 9 - Math.floor(Math.random() * 6));
+document.getElementById("rSecond").innerHTML =
+"你的第二心理年龄是 <b>" + result.second.name + "</b>（" + secondPct + "%）—— 有时候，你也会活成那个年纪的样子。";
+}
+
+/* ================= 分享动作 ================= */
+
+function copyText(text, okMsg, failMsg){
+function done(){ toast(okMsg);}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); done();}
+catch (e) { toast(failMsg);}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback();}
+}
+
+
+function copyResult(){
+if (!result) return;
+var f = result.fig;
+var text = "我在「测测你的心理年龄」里测出了" + f.name + "，相似度 " + result.match + "%！\n" +
+"鉴定语：" + f.title + "\n" +
+"性格关键词：" + f.keywords.join("、") + "\n" +
+"放到现代适合：" + f.job + "\n" +
+"你也来测测，你的心理年龄到底几岁？\n\n";
+copyText(text, "结果文案已复制，去分享给朋友吧", "复制失败，长按结果图保存也行");
+}
+
+function saveImage(){
+var card = document.getElementById("resultCard");
+if (typeof html2canvas === "undefined"){
+toast("图片生成组件没加载好，截图保存也一样");
+return;
+}
+toast("正在生成结果图…");
+html2canvas(card, { scale: 2, useCORS: true, backgroundColor: null}).then(function(canvas){
+var a = document.createElement("a");
+a.download = "我的心理年龄-" + result.fig.name + ".png";
+a.href = canvas.toDataURL("image/png");
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+toast("结果图已生成，去相册看看");
+}).catch(function(){
+toast("生成失败，截图保存也一样");
+});
+}
+
+/* ================= 初始化 ================= */
+(function init(){
+var grid = document.getElementById("castGrid");
+Object.keys(FIGURES).forEach(function(k){
+var s = document.createElement("span");
+s.className = "cast-name";
+s.textContent = FIGURES[k].name;
+grid.appendChild(s);
+});
+document.getElementById("btnStart").addEventListener("click", startQuiz);
+document.getElementById("btnBack").addEventListener("click", goBack);
+document.getElementById("btnRestart").addEventListener("click", startQuiz);
+document.getElementById("btnCopy").addEventListener("click", copyResult);
+document.getElementById("btnSave").addEventListener("click", saveImage);
+})();
+</script>
+</body>
+</html>
