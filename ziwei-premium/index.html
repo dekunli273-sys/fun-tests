@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紫微斗数深度解读 · 趣味测试研究所</title>
+<script src="https://cdn.jsdelivr.net/npm/iztro@2.6.2/dist/iztro-v2.6.2.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#17120d;color:#f5ead6}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}.badge{display:inline-block;border:1px solid #c9a45c;color:#e8c87e;padding:6px 12px;border-radius:999px;font-size:13px;letter-spacing:.12em}
+h1{font-size:38px;line-height:1.15;margin:18px 0 10px}.sub{color:#cbb99b;line-height:1.8}
+.panel{background:#241b12;border:1px solid #4a3823;border-radius:20px;padding:20px;margin:20px 0}
+label{display:block;color:#e8c87e;font-weight:700;margin:14px 0 8px}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #5a4630;background:#17120d;color:#fff;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:linear-gradient(135deg,#d8b36a,#a97c35);color:#211609;font-size:17px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.palace{background:#241b12;border:1px solid #4a3823;border-radius:14px;padding:12px;min-height:112px}
+.pname{color:#e8c87e;font-weight:900}.branch{color:#9d8a6d;font-size:12px}.stars{line-height:1.7;margin-top:8px;font-size:14px}.minor{color:#b7a586;font-size:12px}
+.report h2{color:#e8c87e;margin-top:28px}.card{background:#241b12;border:1px solid #4a3823;border-radius:16px;padding:18px;margin:12px 0;line-height:1.85}
+.note{color:#9d8a6d;font-size:13px;line-height:1.7}.hidden{display:none}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}}
+</style></head><body><main class="wrap">
+<span class="badge">深度版 · 紫微斗数</span>
+<h1>紫微斗数<br>命盘深度解读</h1>
+<p class="sub">输入阳历生日、出生时辰和性别，生成十二宫命盘，并解读命宫、财帛、官禄、夫妻、疾厄与福德。报告可保存、复制，适合慢慢看。</p>
+<section class="panel">
+<label>阳历生日</label><input id="date" type="date">
+<div class="row"><div><label>出生时辰</label><select id="hour">
+<option value="0">早子时 00:00-01:00</option><option value="1">丑时 01:00-03:00</option><option value="2">寅时 03:00-05:00</option><option value="3">卯时 05:00-07:00</option><option value="4">辰时 07:00-09:00</option><option value="5">巳时 09:00-11:00</option><option value="6">午时 11:00-13:00</option><option value="7">未时 13:00-15:00</option><option value="8">申时 15:00-17:00</option><option value="9">酉时 17:00-19:00</option><option value="10">戌时 19:00-21:00</option><option value="11">亥时 21:00-23:00</option><option value="12">晚子时 23:00-24:00</option></select></div>
+<div><label>性别</label><select id="gender"><option>女</option><option>男</option></select></div></div>
+<button id="go">生成我的命盘报告</button>
+<p class="note">出生时间越准确，命盘越贴合。不知道具体时辰时，可先选最接近的时段，结果仅供娱乐与自我观察。</p>
+</section>
+<section id="out" class="hidden">
+<h2>十二宫命盘</h2><div id="grid" class="grid"></div>
+<div id="report" class="report"></div>
+<button id="copy">复制完整报告</button>
+<p class="note">排盘由开源 iztro 引擎生成；解读为原创通俗版，不替代医疗、财务或人生重大决策建议。</p>
+</section></main>
+<script>
+const starText={
+'紫微':'重格局与主导感，适合站在能拍板的位置；怕被轻视，也容易把责任全揽到自己身上。',
+'天机':'脑子转得快，擅长分析、策划和临场调整；想太多时容易内耗，行动比反复推演更重要。',
+'太阳':'外向、重名声与付出，适合公开表达和带人；要留意只照亮别人，却忽略自己的消耗。',
+'武曲':'务实、重结果和财务秩序，执行力强；感情表达偏直接，柔软一点反而更有力量。',
+'天同':'温和、重感受与生活品质，人缘不错；容易安于舒适，关键时刻需要主动争取。',
+'廉贞':'原则感和欲望都强，做事有锋芒；适合规则清晰的领域，忌情绪化硬碰硬。',
+'天府':'稳重、善积累与管理资源，适合长期主义；保守不是缺点，但别错过窗口期。',
+'太阴':'细腻、重安全感与内在秩序，观察力强；情绪需要出口，适合幕后策划与精细工作。',
+'贪狼':'好奇心、社交力和学习欲强，机会常来自人脉与新领域；要防兴趣太多、主线分散。',
+'巨门':'表达、质疑和辨析能力强，适合靠嘴和专业吃饭；说话留三分，能减少无谓纷争。',
+'天相':'重体面、协调与秩序，适合辅佐、管理和服务型角色；别为了和谐压抑真实需求。',
+'天梁':'有保护欲和长者气质，遇事能扛，适合专业、公益与顾问型工作；少替别人做决定。',
+'七杀':'行动果断、抗压强，适合开拓和攻坚；锋芒太露时容易树敌，节奏比速度更重要。',
+'破军':'不喜欢一成不变，适合转型、创新和打破旧局；变化要留后手，避免为变而变。'};
+const palaceText={
+'命宫':'看性格底色、人生主线和你最自然的活法。','财帛':'看赚钱方式、消费习惯和对安全感的定义。','官禄':'看事业舞台、工作方式和成就感来源。','夫妻':'看亲密关系模式、择偶偏好和相处课题。','疾厄':'看身心压力容易积累在哪里，只作生活提醒。','福德':'看精神世界、享受方式和内在充电来源。'};
+let reportText='';
+function names(list){return (list||[]).map(s=>s.name+(s.brightness?'·'+s.brightness:'')).join('、')||'无主星'}
+document.getElementById('go').onclick=function(){
+ const d=document.getElementById('date').value; if(!d){alert('先选阳历生日');return;}
+ if(!window.iztro){alert('排盘引擎加载失败，请刷新页面再试');return;}
+ const chart=iztro.astro.bySolar(d,Number(document.getElementById('hour').value),document.getElementById('gender').value,true,'zh-CN');
+ const grid=document.getElementById('grid'); grid.innerHTML='';
+ chart.palaces.forEach(p=>{const div=document.createElement('div');div.className='palace';div.innerHTML='<div class="pname">'+p.name+(p.isBodyPalace?' · 身宫':'')+'</div><div class="branch">'+p.heavenlyStem+p.earthlyBranch+'</div><div class="stars">'+names(p.majorStars)+'</div><div class="minor">'+names(p.minorStars)+'</div>';grid.appendChild(div);});
+ let html='<h2>深度解读</h2>'; reportText='紫微斗数命盘深度解读\n';
+ ['命宫','财帛','官禄','夫妻','疾厄','福德'].forEach(name=>{
+   const p=chart.palaces.find(x=>x.name===name); if(!p)return;
+   const majors=(p.majorStars||[]).map(s=>s.name);
+   const desc=majors.length?majors.map(m=>starText[m]||'这颗星会放大该宫位的主题。').join(' '):'此宫无主星，更容易受对宫和环境影响，弹性大，也更需要主动选择。';
+   html+='<div class="card"><b>'+name+'｜'+names(p.majorStars)+'</b><br>'+palaceText[name]+'<br>'+desc+'</div>';
+   reportText+='\n'+name+'｜'+names(p.majorStars)+'\n'+palaceText[name]+desc+'\n';
+ });
+ html+='<div class="card"><b>给你的三条建议</b><br>1. 先顺命宫的天性做事，不要长期逆着性格硬撑。<br>2. 财帛与官禄一起看：赚钱方式要和事业舞台匹配。<br>3. 福德宫是充电站，状态不好时先恢复，再做重大决定。</div>';
+ reportText+='\n给你的三条建议：顺天性做事；赚钱方式与事业舞台匹配；状态不好时先恢复再决策。';
+ document.getElementById('report').innerHTML=html;
+ document.getElementById('out').classList.remove('hidden');
+ document.getElementById('out').scrollIntoView({behavior:'smooth'});
+};
+document.getElementById('copy').onclick=async function(){try{await navigator.clipboard.writeText(reportText);alert('报告已复制');}catch(e){alert('复制失败，可以截图保存');}};
+</script></body></html>
