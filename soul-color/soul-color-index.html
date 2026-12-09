@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>你的灵魂是什么颜色 · 趣味测试</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+--paper:#f6efdd;
+--paper-2:#efe4c8;
+--card:#fbf6e9;
+--ink:#2b2118;
+--ink-soft:#5d4c38;
+--ink-faint:#8a775c;
+--line:#d8c9a3;
+--line-strong:#b39b62;
+--red:#a93226;
+--red-deep:#8c271e;
+--red-soft:#f3ddd3;
+--gold:#b8862e;
+--gold-soft:#efe0bd;
+--shadow:0 10px 30px rgba(80,58,20,.14);
+--btn-ink:#fff8ea;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--paper:#171310;
+--paper-2:#1d1813;
+--card:#251e16;
+--ink:#f0e6d2;
+--ink-soft:#cdbb9a;
+--ink-faint:#9a8663;
+--line:#4a3d28;
+--line-strong:#6d5a38;
+--red:#c94a3a;
+--red-deep:#e0604e;
+--red-soft:#3d231d;
+--gold:#d3a24a;
+--gold-soft:#38301c;
+--shadow:0 10px 30px rgba(0,0,0,.45);
+--btn-ink:#fff6e3;
+}
+}
+*{ box-sizing:border-box;}
+html{ -webkit-text-size-adjust:100%;}
+body{
+margin:0;
+font-family:"Songti SC","STSong","SimSun",serif;
+color:var(--ink);
+background:
+radial-gradient(ellipse 90% 55% at 50% -5%, var(--paper-2), transparent 70%),
+repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(140,110,60,.045) 34px, rgba(140,110,60,.045) 35px),
+var(--paper);
+min-height:100vh;
+line-height:1.7;
+}
+button{ font-family:inherit; cursor:pointer;}
+button, [role="button"]{ min-height:44px;}
+.wrap{ max-width:640px; margin:0 auto; padding:20px 16px 56px;}
+
+/* ---------- 通用 ---------- */
+.view{ display:none;}
+.view.active{ display:block; animation:viewIn.45s ease both;}
+@keyframes viewIn{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){
+.view.active{ animation:none;}
+*{ transition:none!important;}
+}
+.seal{
+display:inline-flex; align-items:center; justify-content:center;
+width:52px; height:52px; border-radius:8px;
+background:var(--red); color:#fdf3e3;
+font-family:"Kaiti SC","KaiTi","STKaiti",serif; font-size:26px; line-height:1;
+transform:rotate(-4deg);
+box-shadow:inset 0 0 0 2px rgba(253,243,227,.55), 0 4px 10px rgba(140,30,20,.3);
+flex:none;
+}
+.btn{
+display:inline-flex; align-items:center; justify-content:center; gap:8px;
+border:none; border-radius:999px; padding:13px 34px;
+font-size:17px; font-weight:700; letter-spacing:.06em;
+background:var(--red); color:var(--btn-ink);
+box-shadow:0 6px 16px rgba(140,30,20,.28);
+transition:transform.15s ease, background.15s ease;
+}
+.btn:active{ transform:scale(.97); background:var(--red-deep);}
+.btn.ghost{
+background:transparent; color:var(--ink-soft);
+border:1.5px solid var(--line-strong); box-shadow:none;
+}
+.btn.ghost:active{ background:var(--paper-2);}
+.btn.gold{ background:var(--gold); box-shadow:0 6px 16px rgba(150,105,25,.3);}
+.toast{
+position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(20px);
+background:var(--ink); color:var(--paper); font-size:14px;
+padding:10px 22px; border-radius:999px; opacity:0; pointer-events:none;
+transition:opacity.25s ease, transform.25s ease; z-index:50;
+max-width:86vw; text-align:center;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* ---------- 开始页 ---------- */
+.start-frame{
+border:1.5px solid var(--line-strong); border-radius:6px;
+outline:1px solid var(--line); outline-offset:5px;
+background:var(--card); box-shadow:var(--shadow);
+padding:38px 26px 34px; text-align:center; margin-top:14px;
+position:relative; overflow:hidden;
+}
+.start-frame::before,.start-frame::after{
+content:""; position:absolute; width:110px; height:110px; border-radius:50%;
+background:radial-gradient(circle, var(--gold-soft), transparent 70%); opacity:.7;
+}
+.start-frame::before{ top:-45px; left:-45px;}
+.start-frame::after{ bottom:-45px; right:-45px;}
+.start-top{ display:flex; align-items:center; justify-content:center; gap:14px; position:relative;}
+.start-kicker{ font-size:13px; letter-spacing:.5em; color:var(--ink-faint); text-indent:.5em;}
+h1.big-title{
+font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","STSong",serif;
+font-size:clamp(44px,11.5vw,64px); font-weight:400; line-height:1.25;
+margin:18px 0 6px; color:var(--ink); position:relative;
+}
+h1.big-title.hl{ color:var(--red);}
+.start-sub{ color:var(--ink-soft); font-size:15.5px; margin:8px auto 4px; max-width:26em; position:relative;}
+.start-meta{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:20px 0 6px; position:relative;}
+.meta-chip{
+font-size:13px; color:var(--ink-soft);
+border:1px solid var(--line); border-radius:999px; padding:5px 14px;
+background:var(--paper);
+}
+.cast{ margin:22px auto 4px; max-width:440px; position:relative;}
+.cast-label{ font-size:12.5px; letter-spacing:.35em; color:var(--ink-faint); margin-bottom:10px;}
+.cast-grid{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px;}
+.cast-name{
+font-size:15px; font-weight:600; padding:6px 15px;
+border:1px dashed var(--line-strong); border-radius:4px; color:var(--ink-soft);
+background:var(--paper);
+}
+.start-cta{ margin-top:26px; position:relative;}
+.start-note{ margin-top:14px; font-size:12.5px; color:var(--ink-faint); position:relative;}
+.how{ margin-top:26px; text-align:left;}
+.how h2{ font-size:17px; margin:0 0 10px; letter-spacing:.1em;}
+.how ol{ margin:0; padding-left:1.4em; color:var(--ink-soft); font-size:14.5px;}
+.how li{ margin:5px 0;}
+.how li b{ color:var(--ink);}
+
+/* ---------- 答题页 ---------- */
+.quiz-head{ display:flex; align-items:center; gap:12px; margin-top:6px;}
+.back-btn{
+border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-soft);
+border-radius:999px; padding:8px 18px; font-size:14px; font-weight:600;
+display:inline-flex; align-items:center; gap:5px;
+}
+.back-btn:disabled{ opacity:.35; cursor:default;}
+.progress-wrap{ flex:1;}
+.progress-text{ font-size:13px; color:var(--ink-faint); display:flex; justify-content:space-between; margin-bottom:5px;}
+.progress-text b{ color:var(--red); font-size:15px;}
+.progress-bar{ height:8px; border-radius:99px; background:var(--paper-2); border:1px solid var(--line); overflow:hidden;}
+.progress-fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--gold), var(--red)); border-radius:99px; transition:width.4s ease;}
+.q-card{
+margin-top:20px; background:var(--card); border:1.5px solid var(--line-strong);
+border-radius:6px; box-shadow:var(--shadow); padding:28px 22px 24px;
+}
+.q-card.switching{ animation:qIn.35s ease both;}
+@keyframes qIn{ from{ opacity:0; transform:translateX(16px);} to{ opacity:1; transform:none;}}
+.q-no{
+font-family:"Kaiti SC","KaiTi","STKaiti",serif; color:var(--red); font-size:19px;
+display:flex; align-items:center; gap:10px;
+}
+.q-no::after{ content:""; flex:1; height:1px; background:var(--line);}
+.q-text{ font-size:20px; font-weight:700; line-height:1.6; margin:12px 0 20px;}
+.options{ display:flex; flex-direction:column; gap:11px;}
+.opt{
+display:flex; align-items:flex-start; gap:12px; text-align:left;
+background:var(--paper); border:1.5px solid var(--line); border-radius:6px;
+padding:14px 16px; font-size:16px; color:var(--ink); line-height:1.55;
+transition:border-color.15s ease, background.15s ease, transform.1s ease;
+width:100%;
+}
+.opt:active{ transform:scale(.985);}
+.opt.mark{
+flex:none; width:30px; height:30px; border-radius:50%;
+border:1.5px solid var(--line-strong); color:var(--ink-soft);
+display:flex; align-items:center; justify-content:center;
+font-size:14px; font-weight:700; margin-top:1px;
+background:var(--card);
+}
+.opt.picked{ border-color:var(--red); background:var(--red-soft);}
+.opt.picked.mark{ background:var(--red); border-color:var(--red); color:#fdf3e3;}
+.quiz-tip{ text-align:center; color:var(--ink-faint); font-size:13px; margin-top:16px;}
+
+/* ---------- 结果页 ---------- */
+.result-card{
+background:var(--card); border:1.5px solid var(--line-strong); border-radius:6px;
+outline:1px solid var(--line); outline-offset:5px;
+box-shadow:var(--shadow); padding:30px 24px 28px; margin-top:14px;
+position:relative; overflow:hidden;
+}
+.result-card::before{
+content:""; position:absolute; top:-50px; right:-50px; width:150px; height:150px;
+border-radius:50%; background:radial-gradient(circle, var(--gold-soft), transparent 70%);
+}
+.r-head{ display:flex; justify-content:space-between; align-items:flex-start; position:relative;}
+.r-kicker{ font-size:13px; letter-spacing:.4em; color:var(--ink-faint);}
+.r-match{ text-align:right;}
+.r-match.num{ font-size:30px; font-weight:900; color:var(--red); line-height:1;}
+.r-match.lbl{ font-size:12px; color:var(--ink-faint); letter-spacing:.2em; margin-top:3px;}
+.r-name{
+font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","STSong",serif;
+font-size:clamp(58px,15vw,78px); line-height:1.15; margin:10px 0 2px; color:var(--ink);
+position:relative;
+}
+.r-dynasty{ color:var(--gold); font-weight:700; letter-spacing:.3em; font-size:14px;}
+.r-title{
+display:inline-block; margin-top:12px; font-size:16.5px; font-weight:700; color:var(--red-deep);
+border-top:1.5px solid var(--red); border-bottom:1.5px solid var(--red);
+padding:5px 4px;
+}
+@media (prefers-color-scheme: dark){.r-title{ color:var(--red-deep);}}
+.r-desc{ margin-top:16px; font-size:15.5px; color:var(--ink-soft); position:relative;}
+.r-desc b{ color:var(--ink);}
+.r-quote{
+margin-top:18px; padding:14px 16px; background:var(--paper);
+border:1px solid var(--line); border-radius:6px; position:relative;
+}
+.r-quote.q{ font-size:16.5px; font-weight:700;}
+.r-quote.from{ font-size:13px; color:var(--ink-faint); margin-top:4px; text-align:right;}
+.r-section{ margin-top:20px; position:relative;}
+.r-section h3{ font-size:14px; letter-spacing:.3em; color:var(--ink-faint); margin:0 0 10px; font-weight:600;}
+.trait-row{ display:flex; align-items:center; gap:10px; margin:7px 0; font-size:14px;}
+.trait-row.t-name{ width:3.2em; flex:none; font-weight:600;}
+.trait-bar{ flex:1; height:9px; background:var(--paper-2); border:1px solid var(--line); border-radius:99px; overflow:hidden;}
+.trait-fill{ height:100%; background:linear-gradient(90deg, var(--gold), var(--red)); border-radius:99px; width:0; transition:width.8s ease.15s;}
+.trait-row.t-val{ width:2.6em; text-align:right; color:var(--ink-faint); font-size:13px; flex:none;}
+.kw-row{ display:flex; flex-wrap:wrap; gap:8px;}
+.kw{
+font-size:14px; font-weight:600; padding:6px 15px; border-radius:999px;
+background:var(--gold-soft); color:var(--ink); border:1px solid var(--line);
+}
+.r-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px;}
+.r-cell{ background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:12px 14px;}
+.r-cell.c-lbl{ font-size:12px; letter-spacing:.25em; color:var(--ink-faint); margin-bottom:4px;}
+.r-cell.c-val{ font-size:15px; font-weight:700; line-height:1.5;}
+.r-second{ margin-top:16px; font-size:14px; color:var(--ink-soft); text-align:center; position:relative;}
+.r-second b{ color:var(--red);}
+.r-actions{ display:flex; flex-direction:column; gap:11px; margin-top:24px;}
+.r-actions.row{ display:flex; gap:11px;}
+.r-actions.row.btn{ flex:1; padding-left:10px; padding-right:10px; font-size:15.5px;}
+.r-actions.btn.full{ width:100%;}
+.foot-note{ text-align:center; color:var(--ink-faint); font-size:12.5px; margin-top:22px;}
+
+@media (max-width:420px){
+.r-grid{ grid-template-columns:1fr 1fr; gap:9px;}
+.r-cell.c-val{ font-size:14px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ 开始页 ============ -->
+<section class="view active" id="view-start">
+<div class="start-frame">
+<div class="start-top">
+<span class="seal">魂</span>
+<span class="start-kicker">趣味灵魂测试</span>
+<span class="seal" style="transform:rotate(5deg)">色</span>
+</div>
+<h1 class="big-title">你的灵魂<br /><span class="hl">是什么颜色</span>？</h1>
+<p class="start-sub">12 道题，凭第一直觉选。<br />测测你的灵魂底色，到底是哪种颜色。</p>
+<div class="start-meta">
+<span class="meta-chip">共 12 题</span>
+<span class="meta-chip">约 2 分钟</span>
+<span class="meta-chip">8 种灵魂颜色</span>
+</div>
+<div class="cast">
+<div class="cast-label">颜 色 清 单</div>
+<div class="cast-grid" id="castGrid"></div>
+</div>
+<div class="start-cta">
+<button class="btn" id="btnStart" type="button">开始测试 →</button>
+<p class="start-note">不用想太多，凭第一感觉选就行</p>
+</div>
+</div>
+
+<div class="how">
+<h2>怎么测</h2>
+<ol>
+<li><b>答题</b> —— 12 道生活场景题，没有对错，全看本能反应。</li>
+<li><b>出结果</b> —— 按你的选择算出你的灵魂颜色，附带匹配度和灵魂解读。</li>
+<li><b>晒一晒</b> —— 结果页可以一键存成图片，分享给朋友一起测。</li>
+</ol>
+</div>
+</section>
+
+<!-- ============ 答题页 ============ -->
+<section class="view" id="view-quiz">
+<div class="quiz-head">
+<button class="back-btn" id="btnBack" type="button">← 上一题</button>
+<div class="progress-wrap">
+<div class="progress-text"><span>答题进度</span><span><b id="qNow">1</b> / 12</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+</div>
+<div class="q-card" id="qCard">
+<div class="q-no" id="qNo">第一题</div>
+<div class="q-text" id="qText"></div>
+<div class="options" id="options"></div>
+</div>
+<p class="quiz-tip">凭第一感觉选，改答案反而测不准</p>
+</section>
+
+<!-- ============ 结果页 ============ -->
+<section class="view" id="view-result">
+<div class="result-card" id="resultCard">
+<div class="r-head">
+<div>
+<div class="r-kicker">灵魂鉴定</div>
+<div class="r-dynasty" id="rDynasty" style="margin-top:8px"></div>
+</div>
+<div class="r-match">
+<div class="num"><span id="rMatch">0</span>%</div>
+<div class="lbl">相似度</div>
+</div>
+</div>
+<div class="r-name" id="rName"></div>
+<div><span class="r-title" id="rTitle"></span></div>
+<p class="r-desc" id="rDesc"></p>
+<div class="r-quote">
+<div class="q" id="rQuote"></div>
+<div class="from" id="rQuoteFrom"></div>
+</div>
+<div class="r-section">
+<h3>你的灵魂图谱</h3>
+<div id="traitList"></div>
+</div>
+<div class="r-section">
+<h3>灵魂关键词</h3>
+<div class="kw-row" id="kwRow"></div>
+</div>
+<div class="r-section">
+<div class="r-grid">
+<div class="r-cell">
+<div class="c-lbl">这种灵魂的人，适合</div>
+<div class="c-val" id="rJob"></div>
+</div>
+<div class="r-cell">
+<div class="c-lbl">你的灵魂信物</div>
+<div class="c-val" id="rLucky"></div>
+</div>
+</div>
+</div>
+<p class="r-second" id="rSecond"></p>
+</div>
+
+<div class="r-actions">
+<div class="row">
+<button class="btn gold" id="btnSave" type="button">保存结果图</button>
+<button class="btn" id="btnCopy" type="button">复制结果文案</button>
+</div>
+<button class="btn ghost full" id="btnRestart" type="button">再测一次</button>
+</div>
+<p class="foot-note">把结果图发给朋友，看看你们的灵魂是什么颜色 · 结果仅供娱乐</p>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 数据 ================= */
+var FIGURES = {
+red: {
+name: "赤红", dynasty: "灵魂颜色 · 热烈如火", title: "你的灵魂里烧着一把火",
+desc: "你的灵魂是<b>赤红</b>：热烈、直接、藏不住。你喜欢就是喜欢，讨厌也写在脸上，从不让别人猜。你的能量像一团火，走到哪都能把气氛点着。<b>你最大的魅力就是真实</b>——不装、不端着，活得明明白白。",
+quote: "“热烈，是我对世界最诚实的态度。”", quoteFrom: "—— 赤红灵魂写照",
+traits: [["热情", 97], ["冷静", 45], ["感性", 80], ["理性", 55], ["自由", 85]],
+keywords: ["行走的小太阳", "爱憎分明", "气氛担当", "真性情"],
+job: "主播 / 销售 / 创业者", lucky: "一件红色单品"
+},
+gold: {
+name: "鎏金", dynasty: "灵魂颜色 · 贵气逼人", title: "你的灵魂自带金光",
+desc: "你的灵魂是<b>鎏金</b>：天生就带着“要赢”的光。你对品质有要求，对自己更狠，别人觉得“差不多就行”的事，你非要做到最好。<b>你不是爱慕虚荣，你只是清楚自己值多少钱</b>，并且正在一步步配得上它。",
+quote: "“我值得最好的，所以我正在成为最好的。”", quoteFrom: "—— 鎏金灵魂写照",
+traits: [["热情", 70], ["冷静", 75], ["感性", 55], ["理性", 85], ["自由", 60]],
+keywords: ["天生要强", "品质控", "目标感超强", "越努力越幸运"],
+job: "高管 / 创业者 / 精英打工人", lucky: "一支好笔和一个大目标"
+},
+blue: {
+name: "苍青", dynasty: "灵魂颜色 · 深海般冷静", title: "你的灵魂像一片深海",
+desc: "你的灵魂是<b>苍青</b>：表面平静，底下全是深度。别人吵吵嚷嚷的时候，你在安静地想事情；别人跟风的时候，你在看本质。<b>冷静是你最贵的底色</b>——话不多，但每句都算数。",
+quote: "“深海从不喧哗，真正有力量的人也不喧哗。”", quoteFrom: "—— 苍青灵魂写照",
+traits: [["热情", 40], ["冷静", 97], ["感性", 60], ["理性", 92], ["自由", 70]],
+keywords: ["人间清醒", "深藏不露", "靠谱本靠", "情绪稳定"],
+job: "研究员 / 工程师 / 战略顾问", lucky: "一个安静的角落"
+},
+purple: {
+name: "墨紫", dynasty: "灵魂颜色 · 神秘高贵", title: "你的灵魂自带神秘感",
+desc: "你的灵魂是<b>墨紫</b>：神秘、有故事、让人看不透。你不爱把底牌亮出来，朋友圈发得少，但每一条都意味深长。<b>你不是高冷，你只是把温柔留给了少数人</b>——能走进你心里的人，都知道你有多好。",
+quote: "“神秘不是距离，是我只对懂的人敞开。”", quoteFrom: "—— 墨紫灵魂写照",
+traits: [["热情", 55], ["冷静", 80], ["感性", 85], ["理性", 70], ["自由", 78]],
+keywords: ["神秘感拉满", "故事很多", "高冷外壳", "温柔里子"],
+job: "艺术家 / 作家 / 心理咨询师", lucky: "一本从不示人的日记"
+},
+gray: {
+name: "雾灰", dynasty: "灵魂颜色 · 通透豁达", title: "你的灵魂像一场雾，温柔又通透",
+desc: "你的灵魂是<b>雾灰</b>：看淡了很多事，但不是没热情，是想明白了。你不争、不抢、不较劲，不是因为没本事，是因为你知道<b>真正重要的东西，抢不来</b>。这份松弛，是多少人求而不得的境界。",
+quote: "“看淡不是认输，是终于学会了放过自己。”", quoteFrom: "—— 雾灰灵魂写照",
+traits: [["热情", 45], ["冷静", 88], ["感性", 65], ["理性", 80], ["自由", 95]],
+keywords: ["松弛感天花板", "人间清醒", "不内耗", "通透"],
+job: "生活家 / 自由职业者 / 旅行者", lucky: "一个没有行程的假期"
+},
+green: {
+name: "青绿", dynasty: "灵魂颜色 · 生机勃勃", title: "你的灵魂是一片正在生长的森林",
+desc: "你的灵魂是<b>青绿</b>：有生命力、有好奇心、永远在长大。你对新东西永远有兴趣，今天学画画，明天研究做饭，后天又想去爬山。<b>你身上有一种少见的少年气</b>——不管几岁，眼睛里都有光。",
+quote: "“保持好奇，就是保持年轻的全部秘密。”", quoteFrom: "—— 青绿灵魂写照",
+traits: [["热情", 82], ["冷静", 55], ["感性", 75], ["理性", 60], ["自由", 90]],
+keywords: ["永远少年", "好奇宝宝", "生命力旺盛", "治愈系"],
+job: "教师 / 园艺师 / 户外博主", lucky: "一盆自己养活的绿植"
+},
+white: {
+name: "月白", dynasty: "灵魂颜色 · 纯粹干净", title: "你的灵魂像月光一样干净",
+desc: "你的灵魂是<b>月白</b>：纯粹、干净、不染尘。你待人真诚，做事有底线，答应过的事一定做到。<b>在这个人人戴面具的世界里，你的“不装”本身就是稀缺品</b>——认识你的人，都会想把你留在身边。",
+quote: "“干净，是一种很贵的气质。”", quoteFrom: "—— 月白灵魂写照",
+traits: [["热情", 60], ["冷静", 70], ["感性", 88], ["理性", 72], ["自由", 65]],
+keywords: ["人间月光", "真诚必杀技", "值得信任", "温柔干净"],
+job: "医生 / 教师 / 公益人", lucky: "一杯温水和一个好睡眠"
+},
+orange: {
+name: "暖橘", dynasty: "灵魂颜色 · 阳光治愈", title: "你的灵魂是一颗小太阳",
+desc: "你的灵魂是<b>暖橘</b>：温暖、开朗、走到哪都自带阳光。你可能没意识到，很多人心情不好的时候，第一个想找的就是你。<b>你不是没烦恼，你是选择把好心情分给别人</b>——这份暖，是你最值钱的天赋。",
+quote: "“做一颗小太阳，先照亮自己，再温暖别人。”", quoteFrom: "—— 暖橘灵魂写照",
+traits: [["热情", 92], ["冷静", 50], ["感性", 90], ["理性", 55], ["自由", 75]],
+keywords: ["行走的小太阳", "治愈系本系", "开心果", "人缘收割机"],
+job: "幼师 / 主播 / 社群运营", lucky: "一个大大的拥抱"
+}
+};
+
+/* 每题选项：p=主像(+3) s=次像(+1) */
+var QUESTIONS = 
+[
+{ q: "周末不用上班，你最想怎么过？", opts: [
+{ t: "约朋友出门浪，越热闹越好", p: "red", s: "orange"},
+{ t: "一个人安静待着，看书听歌想事情", p: "blue", s: "gray"},
+{ t: "宅在家里追剧吃零食，舒服第一", p: "orange", s: "gray"},
+{ t: "去户外爬山露营，亲近大自然", p: "green", s: "red"}
+]},
+{ q: "买衣服时，你最先看中的是？", opts: [
+{ t: "质感和品牌，穿得讲究才体面", p: "gold", s: "purple"},
+{ t: "低调有设计感的，不爱撞衫", p: "purple", s: "blue"},
+{ t: "干净简单，穿着舒服就行", p: "white", s: "gray"},
+{ t: "顺眼就行，不纠结，随缘买", p: "gray", s: "white"}
+]},
+{ q: "朋友突然找你倾诉烦恼，你会？", opts: [
+{ t: "拉他出去吃顿好的，边吃边聊", p: "red", s: "orange"},
+{ t: "先认真听完，帮他把问题理清楚", p: "gold", s: "blue"},
+{ t: "安静陪着他，不打扰、不评判", p: "blue", s: "white"},
+{ t: "讲个笑话先让他笑出来再说", p: "orange", s: "red"}
+]},
+{ q: "你手机里最多的照片是？", opts: [
+{ t: "风景和天空，看到美的就想留住", p: "purple", s: "green"},
+{ t: "随手记的生活碎片，平平淡淡才是真", p: "gray", s: "white"},
+{ t: "花花草草和小动物，生命力最治愈", p: "green", s: "orange"},
+{ t: "自拍和合影，记录开心的每一刻", p: "white", s: "orange"}
+]},
+{ q: "遇到特别喜欢的东西，你会？", opts: [
+{ t: "立刻拿下，喜欢就不要等", p: "red", s: "gold"},
+{ t: "先研究一下，确定值这个价再买", p: "blue", s: "gold"},
+{ t: "货比三家，挑性价比最高的那个", p: "gold", s: "gray"},
+{ t: "想想再说，不着急，缘分到了再买", p: "purple", s: "gray"}
+]},
+{ q: "一个人在家，最常做的事是？", opts: [
+{ t: "捣鼓点新东西，做饭、手工、养花", p: "gray", s: "green"},
+{ t: "打游戏、刷视频，放松一下", p: "green", s: "orange"},
+{ t: "整理房间、做做规划，心里踏实", p: "white", s: "blue"},
+{ t: "躺平发呆，什么都不想做", p: "orange", s: "gray"}
+]},
+{ q: "别人眼里的你，最常被说成是？", opts: [
+{ t: "特别有主意，认定的事谁也拦不住", p: "gold", s: "red"},
+{ t: "话不多，但每次开口都很有分量", p: "red", s: "blue"},
+{ t: "有点神秘，总让人想多了解一点", p: "blue", s: "purple"},
+{ t: "温柔干净，跟你待着很舒服", p: "white", s: "green"}
+]},
+{ q: "如果可以选一种超能力，你选？", opts: [
+{ t: "时间自由，想去哪就去哪", p: "green", s: "gray"},
+{ t: "读心术，一眼看穿别人在想什么", p: "purple", s: "blue"},
+{ t: "隐身，偶尔想一个人静静", p: "gray", s: "purple"},
+{ t: "治愈能力，让身边的人都开心起来", p: "orange", s: "white"}
+]},
+{ q: "你更喜欢哪种天气？", opts: [
+{ t: "阳光明媚的大晴天，心情都亮了", p: "red", s: "orange"},
+{ t: "秋高气爽，舒服得刚刚好", p: "gold", s: "green"},
+{ t: "雨天，听着雨声最适合想事情", p: "blue", s: "gray"},
+{ t: "下雪天，整个世界都安静下来", p: "orange", s: "white"}
+]},
+{ q: "看到路边一只流浪猫，你会？", opts: [
+{ t: "蹲下来逗它玩，顺手拍几张照", p: "purple", s: "green"},
+{ t: "买点吃的喂它，再默默走开", p: "gray", s: "white"},
+{ t: "想把它带回家，犹豫半天还是算了", p: "green", s: "white"},
+{ t: "发个朋友圈，让更多人看到它", p: "white", s: "orange"}
+]},
+{ q: "你做决定时，更相信什么？", opts: [
+{ t: "直觉，第一感觉往往最准", p: "red", s: "purple"},
+{ t: "数据和事实，算清楚了再决定", p: "blue", s: "gold"},
+{ t: "经验和眼光，看得远才能赢", p: "gold", s: "blue"},
+{ t: "缘分和感觉，顺其自然就好", p: "purple", s: "gray"}
+]},
+{ q: "如果用一句话形容你的人生信条，是？", opts: [
+{ t: "开心最重要，其他的都是浮云", p: "gray", s: "orange"},
+{ t: "世界很大，我想去看看", p: "green", s: "red"},
+{ t: "做个温柔又坚定的人", p: "white", s: "blue"},
+{ t: "热爱可抵岁月漫长", p: "orange", s: "red"}
+]}
+];
+
+var CN_NUM = ["第一题","第二题","第三题","第四题","第五题","第六题","第七题","第八题","第九题","第十题","第十一题","第十二题"];
+var MARKS = ["甲","乙","丙","丁"];
+
+/* ================= 状态 ================= */
+var order = []; // 每题的选项展示顺序（洗牌后）
+var answers = []; // 每题选中的选项对象
+var current = 0;
+var result = null;
+
+function shuffle(a){
+var arr = a.slice();
+for (var i = arr.length - 1; i > 0; i--){
+var j = Math.floor(Math.random() * (i + 1));
+var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+}
+return arr;
+}
+
+function showView(id){
+var views = document.querySelectorAll(".view");
+for (var i = 0; i < views.length; i++) views[i].classList.remove("active");
+document.getElementById(id).classList.add("active");
+window.scrollTo(0, 0);
+}
+
+var toastTimer = null;
+function toast(msg){
+var el = document.getElementById("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show");}, 2400);
+}
+
+/* ================= 流程 ================= */
+function startQuiz(){
+order = QUESTIONS.map(function(q){ return shuffle(q.opts);});
+answers = [];
+current = 0;
+result = null;
+showView("view-quiz");
+renderQuestion(false);
+}
+
+function renderQuestion(animate){
+var q = QUESTIONS[current];
+var card = document.getElementById("qCard");
+document.getElementById("qNo").textContent = CN_NUM[current];
+document.getElementById("qText").textContent = q.q;
+document.getElementById("qNow").textContent = current + 1;
+document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+document.getElementById("btnBack").disabled = current === 0;
+
+var box = document.getElementById("options");
+box.innerHTML = "";
+order[current].forEach(function(opt, idx){
+var b = document.createElement("button");
+b.type = "button";
+b.className = "opt";
+var picked = answers[current] === opt;
+if (picked) b.classList.add("picked");
+b.innerHTML = '<span class="mark">' + MARKS[idx] + '</span><span>' + opt.t + '</span>';
+b.addEventListener("click", function(){ pick(opt, b);});
+box.appendChild(b);
+});
+
+if (animate){
+card.classList.remove("switching");
+void card.offsetWidth;
+card.classList.add("switching");
+}
+}
+
+function pick(opt, btn){
+answers[current] = opt;
+var opts = document.querySelectorAll(".opt");
+for (var i = 0; i < opts.length; i++) opts[i].classList.remove("picked");
+btn.classList.add("picked");
+document.getElementById("progressFill").style.width = ((current + 1) / QUESTIONS.length * 100) + "%";
+setTimeout(function(){
+if (current < QUESTIONS.length - 1){
+current++;
+renderQuestion(true);
+} else {
+computeResult();
+}
+}, 230);
+}
+
+function goBack(){
+if (current === 0) return;
+current--;
+renderQuestion(true);
+}
+
+function computeResult(){
+var scores = {};
+Object.keys(FIGURES).forEach(function(k){ scores[k] = 0;});
+answers.forEach(function(opt){
+if (!opt) return;
+scores[opt.p] += 3;
+scores[opt.s] += 1;
+});
+var ranked = Object.keys(scores).sort(function(a, b){ return scores[b] - scores[a];});
+var topKey = ranked[0], secondKey = ranked[1];
+var total = 0;
+Object.keys(scores).forEach(function(k){ total += scores[k];});
+var share = total? scores[topKey] / total: 0;
+var match = Math.round(70 + share * 60);
+if (match > 97) match = 97;
+if (match < 72) match = 72;
+result = { key: topKey, fig: FIGURES[topKey], match: match, second: FIGURES[secondKey], secondScore: scores[secondKey], topScore: scores[topKey]};
+renderResult();
+showView("view-result");
+}
+
+function renderResult(){
+var f = result.fig;
+document.getElementById("rDynasty").textContent = f.dynasty;
+document.getElementById("rName").textContent = f.name;
+document.getElementById("rTitle").textContent = f.title;
+document.getElementById("rDesc").innerHTML = f.desc;
+document.getElementById("rQuote").textContent = f.quote;
+document.getElementById("rQuoteFrom").textContent = f.quoteFrom;
+document.getElementById("rJob").textContent = f.job;
+document.getElementById("rLucky").textContent = f.lucky;
+
+
+/* 相似度数字滚动 */
+var numEl = document.getElementById("rMatch");
+var target = result.match, n = 0;
+numEl.textContent = "0";
+var step = Math.max(1, Math.round(target / 28));
+var timer = setInterval(function(){
+n += step;
+if (n >= target){ n = target; clearInterval(timer);}
+numEl.textContent = n;
+}, 24);
+
+/* 特质条 */
+var tl = document.getElementById("traitList");
+tl.innerHTML = "";
+f.traits.forEach(function(tr){
+var row = document.createElement("div");
+row.className = "trait-row";
+row.innerHTML = '<span class="t-name">' + tr[0] + '</span>' +
+'<span class="trait-bar"><span class="trait-fill" data-w="' + tr[1] + '"></span></span>' +
+'<span class="t-val">' + tr[1] + '</span>';
+tl.appendChild(row);
+});
+setTimeout(function(){
+var fills = tl.querySelectorAll(".trait-fill");
+for (var i = 0; i < fills.length; i++) fills[i].style.width = fills[i].getAttribute("data-w") + "%";
+}, 60);
+
+/* 关键词 */
+var kw = document.getElementById("kwRow");
+kw.innerHTML = "";
+f.keywords.forEach(function(k){
+var s = document.createElement("span");
+s.className = "kw";
+s.textContent = k;
+kw.appendChild(s);
+});
+
+var secondPct = Math.max(40, result.match - 9 - Math.floor(Math.random() * 6));
+document.getElementById("rSecond").innerHTML =
+"你的第二灵魂颜色是 <b>" + result.second.name + "</b>（" + secondPct + "%）—— 它藏在你心里，偶尔会冒出来。";
+}
+
+/* ================= 分享动作 ================= */
+
+function copyText(text, okMsg, failMsg){
+function done(){ toast(okMsg);}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); done();}
+catch (e) { toast(failMsg);}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback();}
+}
+
+
+function copyResult(){
+if (!result) return;
+var f = result.fig;
+var text = "我在「你的灵魂是什么颜色」里测出了" + f.name + "，相似度 " + result.match + "%！\n" +
+"鉴定语：" + f.title + "\n" +
+"性格关键词：" + f.keywords.join("、") + "\n" +
+"放到现代适合：" + f.job + "\n" +
+"你也来测测，你的灵魂是什么颜色？\n\n";
+copyText(text, "结果文案已复制，去分享给朋友吧", "复制失败，长按结果图保存也行");
+}
+
+function saveImage(){
+var card = document.getElementById("resultCard");
+if (typeof html2canvas === "undefined"){
+toast("图片生成组件没加载好，截图保存也一样");
+return;
+}
+toast("正在生成结果图…");
+html2canvas(card, { scale: 2, useCORS: true, backgroundColor: null}).then(function(canvas){
+var a = document.createElement("a");
+a.download = "我的灵魂颜色-" + result.fig.name + ".png";
+a.href = canvas.toDataURL("image/png");
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+toast("结果图已生成，去相册看看");
+}).catch(function(){
+toast("生成失败，截图保存也一样");
+});
+}
+
+/* ================= 初始化 ================= */
+(function init(){
+var grid = document.getElementById("castGrid");
+Object.keys(FIGURES).forEach(function(k){
+var s = document.createElement("span");
+s.className = "cast-name";
+s.textContent = FIGURES[k].name;
+grid.appendChild(s);
+});
+document.getElementById("btnStart").addEventListener("click", startQuiz);
+document.getElementById("btnBack").addEventListener("click", goBack);
+document.getElementById("btnRestart").addEventListener("click", startQuiz);
+document.getElementById("btnCopy").addEventListener("click", copyResult);
+document.getElementById("btnSave").addEventListener("click", saveImage);
+})();
+</script>
+</body>
+</html>
