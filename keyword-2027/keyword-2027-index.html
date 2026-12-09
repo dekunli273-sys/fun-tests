@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>你的2027人生关键词 · 趣味测试</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+--paper:#f6efdd;
+--paper-2:#efe4c8;
+--card:#fbf6e9;
+--ink:#2b2118;
+--ink-soft:#5d4c38;
+--ink-faint:#8a775c;
+--line:#d8c9a3;
+--line-strong:#b39b62;
+--red:#a93226;
+--red-deep:#8c271e;
+--red-soft:#f3ddd3;
+--gold:#b8862e;
+--gold-soft:#efe0bd;
+--shadow:0 10px 30px rgba(80,58,20,.14);
+--btn-ink:#fff8ea;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--paper:#171310;
+--paper-2:#1d1813;
+--card:#251e16;
+--ink:#f0e6d2;
+--ink-soft:#cdbb9a;
+--ink-faint:#9a8663;
+--line:#4a3d28;
+--line-strong:#6d5a38;
+--red:#c94a3a;
+--red-deep:#e0604e;
+--red-soft:#3d231d;
+--gold:#d3a24a;
+--gold-soft:#38301c;
+--shadow:0 10px 30px rgba(0,0,0,.45);
+--btn-ink:#fff6e3;
+}
+}
+*{ box-sizing:border-box;}
+html{ -webkit-text-size-adjust:100%;}
+body{
+margin:0;
+font-family:"Songti SC","STSong","SimSun",serif;
+color:var(--ink);
+background:
+radial-gradient(ellipse 90% 55% at 50% -5%, var(--paper-2), transparent 70%),
+repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(140,110,60,.045) 34px, rgba(140,110,60,.045) 35px),
+var(--paper);
+min-height:100vh;
+line-height:1.7;
+}
+button{ font-family:inherit; cursor:pointer;}
+button, [role="button"]{ min-height:44px;}
+.wrap{ max-width:640px; margin:0 auto; padding:20px 16px 56px;}
+
+/* ---------- 通用 ---------- */
+.view{ display:none;}
+.view.active{ display:block; animation:viewIn.45s ease both;}
+@keyframes viewIn{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){
+.view.active{ animation:none;}
+*{ transition:none!important;}
+}
+.seal{
+display:inline-flex; align-items:center; justify-content:center;
+width:52px; height:52px; border-radius:8px;
+background:var(--red); color:#fdf3e3;
+font-family:"Kaiti SC","KaiTi","STKaiti",serif; font-size:26px; line-height:1;
+transform:rotate(-4deg);
+box-shadow:inset 0 0 0 2px rgba(253,243,227,.55), 0 4px 10px rgba(140,30,20,.3);
+flex:none;
+}
+.btn{
+display:inline-flex; align-items:center; justify-content:center; gap:8px;
+border:none; border-radius:999px; padding:13px 34px;
+font-size:17px; font-weight:700; letter-spacing:.06em;
+background:var(--red); color:var(--btn-ink);
+box-shadow:0 6px 16px rgba(140,30,20,.28);
+transition:transform.15s ease, background.15s ease;
+}
+.btn:active{ transform:scale(.97); background:var(--red-deep);}
+.btn.ghost{
+background:transparent; color:var(--ink-soft);
+border:1.5px solid var(--line-strong); box-shadow:none;
+}
+.btn.ghost:active{ background:var(--paper-2);}
+.btn.gold{ background:var(--gold); box-shadow:0 6px 16px rgba(150,105,25,.3);}
+.toast{
+position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(20px);
+background:var(--ink); color:var(--paper); font-size:14px;
+padding:10px 22px; border-radius:999px; opacity:0; pointer-events:none;
+transition:opacity.25s ease, transform.25s ease; z-index:50;
+max-width:86vw; text-align:center;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* ---------- 开始页 ---------- */
+.start-frame{
+border:1.5px solid var(--line-strong); border-radius:6px;
+outline:1px solid var(--line); outline-offset:5px;
+background:var(--card); box-shadow:var(--shadow);
+padding:38px 26px 34px; text-align:center; margin-top:14px;
+position:relative; overflow:hidden;
+}
+.start-frame::before,.start-frame::after{
+content:""; position:absolute; width:110px; height:110px; border-radius:50%;
+background:radial-gradient(circle, var(--gold-soft), transparent 70%); opacity:.7;
+}
+.start-frame::before{ top:-45px; left:-45px;}
+.start-frame::after{ bottom:-45px; right:-45px;}
+.start-top{ display:flex; align-items:center; justify-content:center; gap:14px; position:relative;}
+.start-kicker{ font-size:13px; letter-spacing:.5em; color:var(--ink-faint); text-indent:.5em;}
+h1.big-title{
+font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","STSong",serif;
+font-size:clamp(44px,11.5vw,64px); font-weight:400; line-height:1.25;
+margin:18px 0 6px; color:var(--ink); position:relative;
+}
+h1.big-title.hl{ color:var(--red);}
+.start-sub{ color:var(--ink-soft); font-size:15.5px; margin:8px auto 4px; max-width:26em; position:relative;}
+.start-meta{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:20px 0 6px; position:relative;}
+.meta-chip{
+font-size:13px; color:var(--ink-soft);
+border:1px solid var(--line); border-radius:999px; padding:5px 14px;
+background:var(--paper);
+}
+.cast{ margin:22px auto 4px; max-width:440px; position:relative;}
+.cast-label{ font-size:12.5px; letter-spacing:.35em; color:var(--ink-faint); margin-bottom:10px;}
+.cast-grid{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px;}
+.cast-name{
+font-size:15px; font-weight:600; padding:6px 15px;
+border:1px dashed var(--line-strong); border-radius:4px; color:var(--ink-soft);
+background:var(--paper);
+}
+.start-cta{ margin-top:26px; position:relative;}
+.start-note{ margin-top:14px; font-size:12.5px; color:var(--ink-faint); position:relative;}
+.how{ margin-top:26px; text-align:left;}
+.how h2{ font-size:17px; margin:0 0 10px; letter-spacing:.1em;}
+.how ol{ margin:0; padding-left:1.4em; color:var(--ink-soft); font-size:14.5px;}
+.how li{ margin:5px 0;}
+.how li b{ color:var(--ink);}
+
+/* ---------- 答题页 ---------- */
+.quiz-head{ display:flex; align-items:center; gap:12px; margin-top:6px;}
+.back-btn{
+border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-soft);
+border-radius:999px; padding:8px 18px; font-size:14px; font-weight:600;
+display:inline-flex; align-items:center; gap:5px;
+}
+.back-btn:disabled{ opacity:.35; cursor:default;}
+.progress-wrap{ flex:1;}
+.progress-text{ font-size:13px; color:var(--ink-faint); display:flex; justify-content:space-between; margin-bottom:5px;}
+.progress-text b{ color:var(--red); font-size:15px;}
+.progress-bar{ height:8px; border-radius:99px; background:var(--paper-2); border:1px solid var(--line); overflow:hidden;}
+.progress-fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--gold), var(--red)); border-radius:99px; transition:width.4s ease;}
+.q-card{
+margin-top:20px; background:var(--card); border:1.5px solid var(--line-strong);
+border-radius:6px; box-shadow:var(--shadow); padding:28px 22px 24px;
+}
+.q-card.switching{ animation:qIn.35s ease both;}
+@keyframes qIn{ from{ opacity:0; transform:translateX(16px);} to{ opacity:1; transform:none;}}
+.q-no{
+font-family:"Kaiti SC","KaiTi","STKaiti",serif; color:var(--red); font-size:19px;
+display:flex; align-items:center; gap:10px;
+}
+.q-no::after{ content:""; flex:1; height:1px; background:var(--line);}
+.q-text{ font-size:20px; font-weight:700; line-height:1.6; margin:12px 0 20px;}
+.options{ display:flex; flex-direction:column; gap:11px;}
+.opt{
+display:flex; align-items:flex-start; gap:12px; text-align:left;
+background:var(--paper); border:1.5px solid var(--line); border-radius:6px;
+padding:14px 16px; font-size:16px; color:var(--ink); line-height:1.55;
+transition:border-color.15s ease, background.15s ease, transform.1s ease;
+width:100%;
+}
+.opt:active{ transform:scale(.985);}
+.opt.mark{
+flex:none; width:30px; height:30px; border-radius:50%;
+border:1.5px solid var(--line-strong); color:var(--ink-soft);
+display:flex; align-items:center; justify-content:center;
+font-size:14px; font-weight:700; margin-top:1px;
+background:var(--card);
+}
+.opt.picked{ border-color:var(--red); background:var(--red-soft);}
+.opt.picked.mark{ background:var(--red); border-color:var(--red); color:#fdf3e3;}
+.quiz-tip{ text-align:center; color:var(--ink-faint); font-size:13px; margin-top:16px;}
+
+/* ---------- 结果页 ---------- */
+.result-card{
+background:var(--card); border:1.5px solid var(--line-strong); border-radius:6px;
+outline:1px solid var(--line); outline-offset:5px;
+box-shadow:var(--shadow); padding:30px 24px 28px; margin-top:14px;
+position:relative; overflow:hidden;
+}
+.result-card::before{
+content:""; position:absolute; top:-50px; right:-50px; width:150px; height:150px;
+border-radius:50%; background:radial-gradient(circle, var(--gold-soft), transparent 70%);
+}
+.r-head{ display:flex; justify-content:space-between; align-items:flex-start; position:relative;}
+.r-kicker{ font-size:13px; letter-spacing:.4em; color:var(--ink-faint);}
+.r-match{ text-align:right;}
+.r-match.num{ font-size:30px; font-weight:900; color:var(--red); line-height:1;}
+.r-match.lbl{ font-size:12px; color:var(--ink-faint); letter-spacing:.2em; margin-top:3px;}
+.r-name{
+font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","STSong",serif;
+font-size:clamp(58px,15vw,78px); line-height:1.15; margin:10px 0 2px; color:var(--ink);
+position:relative;
+}
+.r-dynasty{ color:var(--gold); font-weight:700; letter-spacing:.3em; font-size:14px;}
+.r-title{
+display:inline-block; margin-top:12px; font-size:16.5px; font-weight:700; color:var(--red-deep);
+border-top:1.5px solid var(--red); border-bottom:1.5px solid var(--red);
+padding:5px 4px;
+}
+@media (prefers-color-scheme: dark){.r-title{ color:var(--red-deep);}}
+.r-desc{ margin-top:16px; font-size:15.5px; color:var(--ink-soft); position:relative;}
+.r-desc b{ color:var(--ink);}
+.r-quote{
+margin-top:18px; padding:14px 16px; background:var(--paper);
+border:1px solid var(--line); border-radius:6px; position:relative;
+}
+.r-quote.q{ font-size:16.5px; font-weight:700;}
+.r-quote.from{ font-size:13px; color:var(--ink-faint); margin-top:4px; text-align:right;}
+.r-section{ margin-top:20px; position:relative;}
+.r-section h3{ font-size:14px; letter-spacing:.3em; color:var(--ink-faint); margin:0 0 10px; font-weight:600;}
+.trait-row{ display:flex; align-items:center; gap:10px; margin:7px 0; font-size:14px;}
+.trait-row.t-name{ width:3.2em; flex:none; font-weight:600;}
+.trait-bar{ flex:1; height:9px; background:var(--paper-2); border:1px solid var(--line); border-radius:99px; overflow:hidden;}
+.trait-fill{ height:100%; background:linear-gradient(90deg, var(--gold), var(--red)); border-radius:99px; width:0; transition:width.8s ease.15s;}
+.trait-row.t-val{ width:2.6em; text-align:right; color:var(--ink-faint); font-size:13px; flex:none;}
+.kw-row{ display:flex; flex-wrap:wrap; gap:8px;}
+.kw{
+font-size:14px; font-weight:600; padding:6px 15px; border-radius:999px;
+background:var(--gold-soft); color:var(--ink); border:1px solid var(--line);
+}
+.r-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px;}
+.r-cell{ background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:12px 14px;}
+.r-cell.c-lbl{ font-size:12px; letter-spacing:.25em; color:var(--ink-faint); margin-bottom:4px;}
+.r-cell.c-val{ font-size:15px; font-weight:700; line-height:1.5;}
+.r-second{ margin-top:16px; font-size:14px; color:var(--ink-soft); text-align:center; position:relative;}
+.r-second b{ color:var(--red);}
+.r-actions{ display:flex; flex-direction:column; gap:11px; margin-top:24px;}
+.r-actions.row{ display:flex; gap:11px;}
+.r-actions.row.btn{ flex:1; padding-left:10px; padding-right:10px; font-size:15.5px;}
+.r-actions.btn.full{ width:100%;}
+.foot-note{ text-align:center; color:var(--ink-faint); font-size:12.5px; margin-top:22px;}
+
+@media (max-width:420px){
+.r-grid{ grid-template-columns:1fr 1fr; gap:9px;}
+.r-cell.c-val{ font-size:14px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ 开始页 ============ -->
+<section class="view active" id="view-start">
+<div class="start-frame">
+<div class="start-top">
+<span class="seal">运</span>
+<span class="start-kicker">趣味年度测试</span>
+<span class="seal" style="transform:rotate(5deg)">势</span>
+</div>
+<h1 class="big-title">你的 2027<br /><span class="hl">人生关键词</span></h1>
+<p class="start-sub">12 道题，凭第一直觉选。<br />测测 2027 年，哪个词会写进你的人生。</p>
+<div class="start-meta">
+<span class="meta-chip">共 12 题</span>
+<span class="meta-chip">约 2 分钟</span>
+<span class="meta-chip">8 个人生关键词</span>
+</div>
+<div class="cast">
+<div class="cast-label">关 键 词 清 单</div>
+<div class="cast-grid" id="castGrid"></div>
+</div>
+<div class="start-cta">
+<button class="btn" id="btnStart" type="button">开始测试 →</button>
+<p class="start-note">不用想太多，凭第一感觉选就行</p>
+</div>
+</div>
+
+<div class="how">
+<h2>怎么测</h2>
+<ol>
+<li><b>答题</b> —— 12 道生活场景题，没有对错，全看本能反应。</li>
+<li><b>出结果</b> —— 按你的选择算出你的 2027 人生关键词，附带匹配度和年度解读。</li>
+<li><b>晒一晒</b> —— 结果页可以一键存成图片，分享给朋友一起测。</li>
+</ol>
+</div>
+</section>
+
+<!-- ============ 答题页 ============ -->
+<section class="view" id="view-quiz">
+<div class="quiz-head">
+<button class="back-btn" id="btnBack" type="button">← 上一题</button>
+<div class="progress-wrap">
+<div class="progress-text"><span>答题进度</span><span><b id="qNow">1</b> / 12</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+</div>
+<div class="q-card" id="qCard">
+<div class="q-no" id="qNo">第一题</div>
+<div class="q-text" id="qText"></div>
+<div class="options" id="options"></div>
+</div>
+<p class="quiz-tip">凭第一感觉选，改答案反而测不准</p>
+</section>
+
+<!-- ============ 结果页 ============ -->
+<section class="view" id="view-result">
+<div class="result-card" id="resultCard">
+<div class="r-head">
+<div>
+<div class="r-kicker">关键词揭晓</div>
+<div class="r-dynasty" id="rDynasty" style="margin-top:8px"></div>
+</div>
+<div class="r-match">
+<div class="num"><span id="rMatch">0</span>%</div>
+<div class="lbl">相似度</div>
+</div>
+</div>
+<div class="r-name" id="rName"></div>
+<div><span class="r-title" id="rTitle"></span></div>
+<p class="r-desc" id="rDesc"></p>
+<div class="r-quote">
+<div class="q" id="rQuote"></div>
+<div class="from" id="rQuoteFrom"></div>
+</div>
+<div class="r-section">
+<h3>你的 2027 能量图谱</h3>
+<div id="traitList"></div>
+</div>
+<div class="r-section">
+<h3>关键词画像</h3>
+<div class="kw-row" id="kwRow"></div>
+</div>
+<div class="r-section">
+<div class="r-grid">
+<div class="r-cell">
+<div class="c-lbl">2027 重点发力</div>
+<div class="c-val" id="rJob"></div>
+</div>
+<div class="r-cell">
+<div class="c-lbl">你的幸运物</div>
+<div class="c-val" id="rLucky"></div>
+</div>
+</div>
+</div>
+<p class="r-second" id="rSecond"></p>
+</div>
+
+<div class="r-actions">
+<div class="row">
+<button class="btn gold" id="btnSave" type="button">保存结果图</button>
+<button class="btn" id="btnCopy" type="button">复制结果文案</button>
+</div>
+<button class="btn ghost full" id="btnRestart" type="button">再测一次</button>
+</div>
+<p class="foot-note">把结果图发给朋友，看看你们 2027 的关键词谁更旺 · 结果仅供娱乐</p>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 数据 ================= */
+var FIGURES = {
+rich: {
+name: "暴富", dynasty: "2027 关键词 · 财运拉满", title: "2027，你的钱包要鼓起来了",
+desc: "2027 年写给你的词是<b>暴富</b>。不是天上掉馅饼，是你之前攒下的本事、攒下的人脉、攒下的眼光，要在这一年集中变现了。机会会比往年多，关键是你敢不敢伸手接。<b>这一年，别再说“等准备好了再说”——准备好了，就是现在。</b>",
+quote: "“风口年年有，伸手的人才有份。”", quoteFrom: "—— 2027 暴富关键词",
+traits: [["冲劲", 90], ["桃花运", 55], ["贵人运", 75], ["财运", 96], ["平和度", 60]],
+keywords: ["财运拉满", "机会变多", "敢接敢赚", "钱包鼓起来"],
+job: "搞钱主战场：副业 / 投资 / 新赛道", lucky: "一个红包和一次果断"
+},
+love: {
+name: "脱单", dynasty: "2027 关键词 · 桃花盛开", title: "2027，那个人可能真的要来了",
+desc: "2027 年写给你的词是<b>脱单</b>。不是让你去追谁，是你的状态要变了：更愿意出门、更愿意认识人、更愿意把真实的自己亮出来。<b>桃花这东西，七分靠状态，三分靠缘分</b>——而你的状态，正在往对的方向走。这一年，别总宅着，多出去走走。",
+quote: "“先把自己活成光，自然有人循光而来。”", quoteFrom: "—— 2027 脱单关键词",
+traits: [["冲劲", 65], ["桃花运", 96], ["贵人运", 70], ["财运", 60], ["平和度", 78]],
+keywords: ["桃花盛开", "状态在线", "多出门", "值得被爱"],
+job: "重点场合：聚会 / 旅行 / 新圈子", lucky: "一次说走就走的邀约"
+},
+land: {
+name: "上岸", dynasty: "2027 关键词 · 梦想成真", title: "2027，你等的那趟船要靠岸了",
+desc: "2027 年写给你的词是<b>上岸</b>。考试、升职、拿 offer、定下来——你惦记了很久的那件事，这一年最有希望落地。你之前吃的苦、熬的夜，都不是白费的。<b>这一年，别怀疑自己，你离岸边比你想象的近得多。</b>再咬牙坚持一段，岸就在眼前。",
+quote: "“所有上岸的人，都曾在水里咬牙游了很久。”", quoteFrom: "—— 2027 上岸关键词",
+traits: [["冲劲", 85], ["桃花运", 50], ["贵人运", 80], ["财运", 70], ["平和度", 65]],
+keywords: ["梦想成真", "苦尽甘来", "再坚持一下", "岸就在眼前"],
+job: "关键战役：考试 / 面试 / 升职", lucky: "一支顺手的笔和一个好睡眠"
+},
+free: {
+name: "自由", dynasty: "2027 关键词 · 海阔天空", title: "2027，你要把时间还给自己",
+desc: "2027 年写给你的词是<b>自由</b>。不是不工作，是终于能按自己的节奏生活了：想去哪就去哪，想做什么就做什么，不用再看人脸色、不用再被琐事绑住。<b>自由不是逃离，是你终于有能力选择</b>——而这一年，选择权要回到你手里了。",
+quote: "“自由不是想做什么就做什么，是不想做的不必做。”", quoteFrom: "—— 2027 自由关键词",
+traits: [["冲劲", 70], ["桃花运", 60], ["贵人运", 65], ["财运", 72], ["平和度", 92]],
+keywords: ["海阔天空", "时间自由", "按自己节奏", "松绑"],
+job: "自由配方：副业收入 + 轻装上阵", lucky: "一张没有行程的机票"
+},
+breakout: {
+name: "破圈", dynasty: "2027 关键词 · 一鸣惊人", title: "2027，你要被更多人看见了",
+desc: "2027 年写给你的词是<b>破圈</b>。你的作品、你的想法、你的本事，要从现在这个小圈子走出去了。可能是一条爆了的视频，可能是一次被看见的机会，可能是一个新领域的大门。<b>别再低调了，你的好东西，值得被更多人知道。</b>这一年，大胆一点，站到聚光灯下面去。",
+quote: "“酒香也怕巷子深，好东西要敢亮出来。”", quoteFrom: "—— 2027 破圈关键词",
+traits: [["冲劲", 88], ["桃花运", 68], ["贵人运", 85], ["财运", 78], ["平和度", 55]],
+keywords: ["一鸣惊人", "被看见", "新机会", "大胆一点"],
+job: "破圈舞台：内容 / 作品 / 新领域", lucky: "一个敢于展示自己的机会"
+},
+comeback: {
+name: "逆袭", dynasty: "2027 关键词 · 咸鱼翻身", title: "2027，轮到你翻盘了",
+desc: "2027 年写给你的词是<b>逆袭</b>。过去这一年你可能觉得自己运气不太好、总差一口气——但风水轮流转，这一年要轮到你了。之前被低估的、被错过的、被抢走的，都要一样样拿回来。<b>逆袭不需要运气，需要的是你还没放弃</b>，而你，恰好还没放弃。",
+quote: "“所有逆袭，开头都像是个笑话。”", quoteFrom: "—— 2027 逆袭关键词",
+traits: [["冲劲", 92], ["桃花运", 58], ["贵人运", 72], ["财运", 80], ["平和度", 50]],
+keywords: ["咸鱼翻身", "翻盘之年", "不被看好", "打脸时刻"],
+job: "翻盘战场：曾经输过的地方", lucky: "一股不服输的劲儿"
+},
+heal: {
+name: "治愈", dynasty: "2027 关键词 · 温柔以待", title: "2027，你要先把自己哄好",
+desc: "2027 年写给你的词是<b>治愈</b>。这一年没有轰轰烈烈的目标，只有一件重要的事：把自己照顾好。睡个好觉、吃顿好的、去想去的地方、见想见的人。<b>你拼了太久，2027 是用来回血的</b>——把自己养好了，好运自然会跟着来。",
+quote: "“先把自己哄好，世界才会温柔以待。”", quoteFrom: "—— 2027 治愈关键词",
+traits: [["冲劲", 45], ["桃花运", 70], ["贵人运", 68], ["财运", 55], ["平和度", 97]],
+keywords: ["回血之年", "先爱自己", "慢下来", "温柔以待"],
+job: "治愈清单：好睡眠 + 好好吃饭 + 出去走走", lucky: "一个安稳的好觉"
+},
+easy: {
+name: "躺赢", dynasty: "2027 关键词 · 好运连连", title: "2027，你要躺着把好运领了",
+desc: "2027 年写给你的词是<b>躺赢</b>。别误会，这不是让你真的躺平——是你之前铺的路、攒的人品、做的积累，要在这一年自动开花结果了。别人还在拼命追，你已经在收获了。<b>这一年，你最大的任务就是：别瞎折腾，好好接住从天而降的好运。</b>",
+quote: "“运气也是实力的一部分，你攒的运气到账了。”", quoteFrom: "—— 2027 躺赢关键词",
+traits: [["冲劲", 55], ["桃花运", 75], ["贵人运", 90], ["财运", 85], ["平和度", 88]],
+keywords: ["好运到账", "水到渠成", "贵人相助", "不费力气"],
+job: "躺赢秘诀：接住好运，别瞎折腾", lucky: "一位突然出现的贵人"
+}
+};
+
+/* 每题选项：p=主像(+3) s=次像(+1) */
+var QUESTIONS = 
+[
+{ q: "2026 年快过完了，你现在最真实的感受是？", opts: [
+{ t: "今年赚得不够，明年得加把劲搞钱", p: "rich", s: "comeback"},
+{ t: "今年一个人挺好，但明年想有人陪", p: "love", s: "heal"},
+{ t: "今年被绑得太紧，明年想松绑、自由点", p: "free", s: "heal"},
+{ t: "今年太累了，明年只想好好歇歇、养养自己", p: "heal", s: "free"}
+]},
+{ q: "明年最想实现的一件事是？", opts: [
+{ t: "考上 / 升职 / 拿到心仪的 offer", p: "land", s: "comeback"},
+{ t: "把今年失去的、错过的都赢回来", p: "comeback", s: "rich"},
+{ t: "顺其自然，好运自己会来", p: "easy", s: "heal"},
+{ t: "收入翻倍，钱包鼓起来", p: "rich", s: "land"}
+]},
+{ q: "理想中的 2027 年，你希望自己更多时间花在？", opts: [
+{ t: "谈恋爱、见喜欢的人", p: "love", s: "heal"},
+{ t: "做作品、搞内容，让更多人认识我", p: "breakout", s: "rich"},
+{ t: "旅行、发呆，按自己的节奏生活", p: "free", s: "heal"},
+{ t: "睡觉、吃饭、养花，把日子过舒服", p: "heal", s: "free"}
+]},
+{ q: "下面哪句话最像你现在的心声？", opts: [
+{ t: "明年一定要多赚钱", p: "rich", s: "comeback"},
+{ t: "明年一定要上岸", p: "land", s: "comeback"},
+{ t: "明年一定要翻盘", p: "comeback", s: "rich"},
+{ t: "明年顺其自然就好", p: "easy", s: "heal"}
+]},
+{ q: "如果 2027 年只能实现一个愿望，你选？", opts: [
+{ t: "时间自由，想干嘛干嘛", p: "free", s: "easy"},
+{ t: "火一把，被很多人看见", p: "breakout", s: "rich"},
+{ t: "身体和心情都好起来", p: "heal", s: "free"},
+{ t: "遇到对的人", p: "love", s: "easy"}
+]},
+{ q: "2026 年最让你不甘心的一件事是？", opts: [
+{ t: "明明差一点就成了，结果没成", p: "comeback", s: "land"},
+{ t: "准备了很久的考试 / 机会，没抓住", p: "land", s: "comeback"},
+{ t: "没什么不甘心的，随缘就好", p: "easy", s: "heal"},
+{ t: "赚得太少，没过上想要的生活", p: "rich", s: "comeback"}
+]},
+{ q: "你觉得自己 2027 年最大的好运会来自哪里？", opts: [
+{ t: "一个作品 / 一次被看见的机会", p: "breakout", s: "rich"},
+{ t: "贵人相助，有人拉我一把", p: "easy", s: "breakout"},
+{ t: "遇到一个对的人", p: "love", s: "easy"},
+{ t: "换个活法，自由了反而顺了", p: "free", s: "heal"}
+]},
+{ q: "2027 年，你最想对自己说的一句话是？", opts: [
+{ t: "先把自己照顾好，其他的慢慢来", p: "heal", s: "free"},
+{ t: "别急，好运在路上了", p: "easy", s: "heal"},
+{ t: "再咬牙坚持一下，岸就在眼前", p: "land", s: "comeback"},
+{ t: "今年失去的，明年加倍赢回来", p: "comeback", s: "land"}
+]},
+{ q: "下面哪个场景，你最希望在 2027 年发生？", opts: [
+{ t: "账户余额突然多了一大笔", p: "rich", s: "easy"},
+{ t: "曾经看不起你的人，主动来找你合作", p: "comeback", s: "breakout"},
+{ t: "辞掉不喜欢的工作，去过想要的生活", p: "free", s: "easy"},
+{ t: "一条视频 / 一个作品突然爆了", p: "breakout", s: "rich"}
+]},
+{ q: "2027 年的跨年夜，你最希望自己在干嘛？", opts: [
+{ t: "和喜欢的人一起倒数", p: "love", s: "heal"},
+{ t: "庆祝自己终于上岸 / 升职 / 拿到 offer", p: "land", s: "comeback"},
+{ t: "舒舒服服窝在家里，暖和又安心", p: "heal", s: "free"},
+{ t: "随缘，在哪都行，开心就好", p: "easy", s: "love"}
+]},
+{ q: "朋友问你“明年有什么计划”，你会怎么答？", opts: [
+{ t: "搞个大动作，让所有人眼前一亮", p: "breakout", s: "rich"},
+{ t: "没什么计划，自由自在就好", p: "free", s: "easy"},
+{ t: "把今年没做成的事，一件件做成", p: "comeback", s: "land"},
+{ t: "搞钱，搞大钱", p: "rich", s: "breakout"}
+]},
+{ q: "2027 年，你最想被贴上哪个标签？", opts: [
+{ t: "一鸣惊人", p: "breakout", s: "rich"},
+{ t: "气色真好、状态真棒", p: "heal", s: "free"},
+{ t: "脱单了、有人疼了", p: "love", s: "easy"},
+{ t: "上岸了、前途无量", p: "land", s: "comeback"}
+]}
+];
+
+var CN_NUM = ["第一题","第二题","第三题","第四题","第五题","第六题","第七题","第八题","第九题","第十题","第十一题","第十二题"];
+var MARKS = ["甲","乙","丙","丁"];
+
+/* ================= 状态 ================= */
+var order = []; // 每题的选项展示顺序（洗牌后）
+var answers = []; // 每题选中的选项对象
+var current = 0;
+var result = null;
+
+function shuffle(a){
+var arr = a.slice();
+for (var i = arr.length - 1; i > 0; i--){
+var j = Math.floor(Math.random() * (i + 1));
+var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+}
+return arr;
+}
+
+function showView(id){
+var views = document.querySelectorAll(".view");
+for (var i = 0; i < views.length; i++) views[i].classList.remove("active");
+document.getElementById(id).classList.add("active");
+window.scrollTo(0, 0);
+}
+
+var toastTimer = null;
+function toast(msg){
+var el = document.getElementById("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show");}, 2400);
+}
+
+/* ================= 流程 ================= */
+function startQuiz(){
+order = QUESTIONS.map(function(q){ return shuffle(q.opts);});
+answers = [];
+current = 0;
+result = null;
+showView("view-quiz");
+renderQuestion(false);
+}
+
+function renderQuestion(animate){
+var q = QUESTIONS[current];
+var card = document.getElementById("qCard");
+document.getElementById("qNo").textContent = CN_NUM[current];
+document.getElementById("qText").textContent = q.q;
+document.getElementById("qNow").textContent = current + 1;
+document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+document.getElementById("btnBack").disabled = current === 0;
+
+var box = document.getElementById("options");
+box.innerHTML = "";
+order[current].forEach(function(opt, idx){
+var b = document.createElement("button");
+b.type = "button";
+b.className = "opt";
+var picked = answers[current] === opt;
+if (picked) b.classList.add("picked");
+b.innerHTML = '<span class="mark">' + MARKS[idx] + '</span><span>' + opt.t + '</span>';
+b.addEventListener("click", function(){ pick(opt, b);});
+box.appendChild(b);
+});
+
+if (animate){
+card.classList.remove("switching");
+void card.offsetWidth;
+card.classList.add("switching");
+}
+}
+
+function pick(opt, btn){
+answers[current] = opt;
+var opts = document.querySelectorAll(".opt");
+for (var i = 0; i < opts.length; i++) opts[i].classList.remove("picked");
+btn.classList.add("picked");
+document.getElementById("progressFill").style.width = ((current + 1) / QUESTIONS.length * 100) + "%";
+setTimeout(function(){
+if (current < QUESTIONS.length - 1){
+current++;
+renderQuestion(true);
+} else {
+computeResult();
+}
+}, 230);
+}
+
+function goBack(){
+if (current === 0) return;
+current--;
+renderQuestion(true);
+}
+
+function computeResult(){
+var scores = {};
+Object.keys(FIGURES).forEach(function(k){ scores[k] = 0;});
+answers.forEach(function(opt){
+if (!opt) return;
+scores[opt.p] += 3;
+scores[opt.s] += 1;
+});
+var ranked = Object.keys(scores).sort(function(a, b){ return scores[b] - scores[a];});
+var topKey = ranked[0], secondKey = ranked[1];
+var total = 0;
+Object.keys(scores).forEach(function(k){ total += scores[k];});
+var share = total? scores[topKey] / total: 0;
+var match = Math.round(70 + share * 60);
+if (match > 97) match = 97;
+if (match < 72) match = 72;
+result = { key: topKey, fig: FIGURES[topKey], match: match, second: FIGURES[secondKey], secondScore: scores[secondKey], topScore: scores[topKey]};
+renderResult();
+showView("view-result");
+}
+
+function renderResult(){
+var f = result.fig;
+document.getElementById("rDynasty").textContent = f.dynasty;
+document.getElementById("rName").textContent = f.name;
+document.getElementById("rTitle").textContent = f.title;
+document.getElementById("rDesc").innerHTML = f.desc;
+document.getElementById("rQuote").textContent = f.quote;
+document.getElementById("rQuoteFrom").textContent = f.quoteFrom;
+document.getElementById("rJob").textContent = f.job;
+document.getElementById("rLucky").textContent = f.lucky;
+
+
+/* 相似度数字滚动 */
+var numEl = document.getElementById("rMatch");
+var target = result.match, n = 0;
+numEl.textContent = "0";
+var step = Math.max(1, Math.round(target / 28));
+var timer = setInterval(function(){
+n += step;
+if (n >= target){ n = target; clearInterval(timer);}
+numEl.textContent = n;
+}, 24);
+
+/* 特质条 */
+var tl = document.getElementById("traitList");
+tl.innerHTML = "";
+f.traits.forEach(function(tr){
+var row = document.createElement("div");
+row.className = "trait-row";
+row.innerHTML = '<span class="t-name">' + tr[0] + '</span>' +
+'<span class="trait-bar"><span class="trait-fill" data-w="' + tr[1] + '"></span></span>' +
+'<span class="t-val">' + tr[1] + '</span>';
+tl.appendChild(row);
+});
+setTimeout(function(){
+var fills = tl.querySelectorAll(".trait-fill");
+for (var i = 0; i < fills.length; i++) fills[i].style.width = fills[i].getAttribute("data-w") + "%";
+}, 60);
+
+/* 关键词 */
+var kw = document.getElementById("kwRow");
+kw.innerHTML = "";
+f.keywords.forEach(function(k){
+var s = document.createElement("span");
+s.className = "kw";
+s.textContent = k;
+kw.appendChild(s);
+});
+
+var secondPct = Math.max(40, result.match - 9 - Math.floor(Math.random() * 6));
+document.getElementById("rSecond").innerHTML =
+"你的第二关键词是 <b>" + result.second.name + "</b>（" + secondPct + "%）—— 2027 年它也会在你的人生里刷存在感。";
+}
+
+/* ================= 分享动作 ================= */
+
+function copyText(text, okMsg, failMsg){
+function done(){ toast(okMsg);}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); done();}
+catch (e) { toast(failMsg);}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback();}
+}
+
+
+function copyResult(){
+if (!result) return;
+var f = result.fig;
+var text = "我的2027人生关键词是「" + f.name + "」，匹配度 " + result.match + "%！\n" +
+"鉴定语：" + f.title + "\n" +
+"关键词解读：" + f.keywords.join("、") + "\n" +
+"2027 重点发力：" + f.job + "\n" +
+"你也来测测，你的2027人生关键词是什么？\n\n";
+copyText(text, "结果文案已复制，去分享给朋友吧", "复制失败，长按结果图保存也行");
+}
+
+function saveImage(){
+var card = document.getElementById("resultCard");
+if (typeof html2canvas === "undefined"){
+toast("图片生成组件没加载好，截图保存也一样");
+return;
+}
+toast("正在生成结果图…");
+html2canvas(card, { scale: 2, useCORS: true, backgroundColor: null}).then(function(canvas){
+var a = document.createElement("a");
+a.download = "我的2027关键词-" + result.fig.name + ".png";
+a.href = canvas.toDataURL("image/png");
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+toast("结果图已生成，去相册看看");
+}).catch(function(){
+toast("生成失败，截图保存也一样");
+});
+}
+
+/* ================= 初始化 ================= */
+(function init(){
+var grid = document.getElementById("castGrid");
+Object.keys(FIGURES).forEach(function(k){
+var s = document.createElement("span");
+s.className = "cast-name";
+s.textContent = FIGURES[k].name;
+grid.appendChild(s);
+});
+document.getElementById("btnStart").addEventListener("click", startQuiz);
+document.getElementById("btnBack").addEventListener("click", goBack);
+document.getElementById("btnRestart").addEventListener("click", startQuiz);
+document.getElementById("btnCopy").addEventListener("click", copyResult);
+document.getElementById("btnSave").addEventListener("click", saveImage);
+})();
+</script>
+</body>
+</html>
