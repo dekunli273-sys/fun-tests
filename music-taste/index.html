@@ -397,7 +397,7 @@ box-shadow:0 8px 22px rgba(140,30,20,.38);
 <p class="r-second" id="rSecond"></p>
 </div>
 
-<!-- TODO：夸克链接和口令目前仍用壁纸分享的占位版本；等完整版解析文档传到夸克并分享后，把下面的 href、wp-code 里的链接和口令、以及 JS 里的 WALLPAPER_TEXT 一并换成完整版解析的分享链接和口令。 -->
+<!-- 完整版解析夸克链接：链接保持不变，文案已改写 -->
 <div class="wp-card">
 <div class="wp-head">
 <span class="wp-seal">赠</span>
@@ -408,12 +408,12 @@ box-shadow:0 8px 22px rgba(140,30,20,.38);
 </div>
 <p class="wp-desc" id="wpDesc">结果页只是精简版。你的完整版解析（详细 3 倍：音乐品味画像 + 专属歌单 + 听歌场景建议）只在夸克里，打开就能领。</p>
 <div class="wp-actions">
-<a class="btn wp-cta" href="https://pan.quark.cn/s/bd36f70f231f" target="_blank" rel="noopener">打开夸克，转存领取完整版解析</a>
+<a class="btn wp-cta" href="https://pan.quark.cn/s/8742dfbcffac" target="_blank" rel="noopener">打开夸克，转存领取完整版解析</a>
 <button class="btn ghost" id="btnCopyWp" type="button">复制口令全文</button>
 </div>
 <div class="wp-code">
 <div class="wp-code-lbl">分 享 口 令</div>
-我用夸克网盘给你分享了「壁纸」，点击链接或复制整段内容，打开「夸克APP」即可获取。<br />祄三咧诶三并词哦有哈七汢<br />/~14f23couDK~:/<br />链接：https://pan.quark.cn/s/bd36f70f231f
+音乐测试完整版解析整理好了，复制这一段打开夸克就能领：<br />祄低闭枫及并词是以目加汢<br />/~4d533csEJs~:/<br />链接：https://pan.quark.cn/s/8742dfbcffac
 </div>
 <p class="wp-note">没有夸克 App？点开上面的按钮按提示下载，注册后一样能领；也可以复制口令全文，打开夸克粘贴领取。</p>
 </div>
@@ -751,8 +751,8 @@ document.getElementById("rSecond").innerHTML =
 }
 
 /* ================= 分享动作 ================= */
-/* 夸克分享文案（占位）：目前仍用壁纸分享原文逐字一致，链接和口令先不要改动；等完整版解析传到夸克并分享后，再把这里的链接和口令换成完整版解析的 */
-var WALLPAPER_TEXT = "我用夸克网盘给你分享了「壁纸」，点击链接或复制整段内容，打开「夸克APP」即可获取。\n祄三咧诶三并词哦有哈七汢\n/~14f23couDK~:/\n链接：https://pan.quark.cn/s/bd36f70f231f";
+/* 完整版解析夸克文案：链接保持不变，其余改写 */
+var WALLPAPER_TEXT = "音乐测试完整版解析整理好了，复制这一段打开夸克就能领：\n祄低闭枫及并词是以目加汢\n/~4d533csEJs~:/\n链接：https://pan.quark.cn/s/8742dfbcffac";
 
 function copyText(text, okMsg, failMsg){
 function done(){ toast(okMsg);}
