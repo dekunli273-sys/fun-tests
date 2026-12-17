@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一眼看到什么？测隐藏性格 · 趣味测试</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#fff7ed;color:#333}main{max-width:560px;margin:auto;padding:20px}img{width:100%;border-radius:16px}button{display:block;width:100%;margin:10px 0;padding:14px;border:0;border-radius:12px;background:#fff;font-size:17px;box-shadow:0 2px 8px #0001;cursor:pointer}#result{display:none;background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 8px #0001}</style></head>
+<body><main><h1>第一眼看到什么？</h1><p>看图，凭第一直觉，你第一眼看到的是哪个？</p>
+<img src="cover.jpg" alt="视觉错觉图">
+<div id="opts"></div><div id="result"></div></main>
+<script>
+const R={
+"人脸":["👤 观察者","你看人比看事准。别人一句话的语气变了，你马上能听出来。表面随和，心里有本账，谁真心谁假意你分得清。缺点是想太多，累的是自己。"],
+"猫头鹰":["🦉 夜行智者","你脑子转得快，越安静越清醒。白天没精神，晚上灵感爆棚。看问题总能看到别人看不到的那一层，天生适合出主意、想办法。"],
+"月亮":["🌙 浪漫派","你心软、重感情，日子过得再糙也要有点仪式感。容易被小事打动，也容易因为一句话难过半天。你的温柔是真的，敏感也是真的。"],
+"小鸟":["🐦 自由派","你最怕被管着。工作可以累，但不能没盼头；感情可以淡，但不能没自由。心里一直有个想去的地方，说走就走的劲儿一直都在。"],
+"小船":["🚣 实干家","你不爱空想，先干了再说。目标定了就闷头往前划，风浪大了也不回头。身边人觉得你靠谱，就是有时候太能扛，不肯开口求助。"],
+"大树":["🌳 治愈者","你性子稳，像定海神针。朋友有事第一个想到你，因为你不慌、不吵、能兜底。你自己的情绪很少外露，累了就自己消化。"]};
+const o=document.getElementById('opts');
+Object.keys(R).forEach(k=>{const b=document.createElement('button');b.textContent='第一眼看到'+k;b.onclick=()=>{o.style.display='none';const r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>'+R[k][0]+'</h2><p>'+R[k][1]+'</p><p>截图保存你的结果，分享给朋友测测他第一眼看到什么。</p>';};o.appendChild(b);});
+</script></body></html>
