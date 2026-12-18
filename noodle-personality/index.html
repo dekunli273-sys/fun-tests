@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选一碗面，测你的隐藏人格 · 趣味测试</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#fff3e0;color:#333}main{max-width:560px;margin:auto;padding:20px}img{width:100%;border-radius:16px}button{display:block;width:100%;margin:10px 0;padding:14px;border:0;border-radius:12px;background:#fff;font-size:17px;box-shadow:0 2px 8px #0001;cursor:pointer}#result{display:none;background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 8px #0001}</style></head>
+<body><main><h1>选一碗面</h1><p>六碗摆在面前，不许纠结，凭第一直觉你端走哪一碗？</p>
+<img src="cover.jpg" alt="六碗面">
+<div id="opts"></div><div id="result"></div></main>
+<script>
+const R={
+"牛肉面":["🍜 实干派","你要的是实实在在。做事不玩虚的，答应的事咬牙也做完，朋友有难你第一个到。缺点是太能扛，累了也不说，别人还以为你没事。"],
+"江西拌粉":["🌶️ 江湖派","你看着随和，其实主意正得很。热闹你凑得上，安静你也待得住，到哪都能混得开。心里有杆秤，谁对你好你记一辈子。"],
+"螺蛳粉":["🦪 反差派","你表面和内心完全是两个人。看着高冷不好接近，熟了才发现你梗多又仗义。越是别人不敢尝试的，你越想试试，胆子比看起来大得多。"],
+"阳春面":["🍃 极简派","你不爱折腾，日子简单点最舒服。不攀比、不内耗，别人卷生卷死，你守着自己的小日子。看着佛系，关键时刻反而最稳。"],
+"炸酱面":["🎉 热闹派","你在哪，气氛就在哪。朋友聚会没你不行，冷场你来救，尴尬你来破。缺点是太照顾别人感受，自己的情绪总排最后。"],
+"方便面":["🌙 夜猫子派","你白天没精神，夜里全是灵感。能自己一个人待很久，不怕孤单就怕被管。看着随意，心里其实一直憋着个大计划。"]};
+const o=document.getElementById('opts');
+Object.keys(R).forEach(k=>{const b=document.createElement('button');b.textContent='我选'+k;b.onclick=()=>{o.style.display='none';const r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>'+R[k][0]+'</h2><p>'+R[k][1]+'</p><p>截图保存你的结果，分享给朋友看看他选哪一碗。</p>';};o.appendChild(b);});
+</script></body></html>
